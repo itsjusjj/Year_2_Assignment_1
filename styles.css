@@ -224,6 +224,15 @@ h2 em { color: var(--green); }
 .registration-source-note h2 { max-width: 760px; margin-bottom: 19px; }
 .registration-source-note > p:not(.eyebrow) { max-width: 850px; color: #5e6860; font-size: 12px; line-height: 1.8; }
 .registration-api-link { display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 600; }
+.registration-next-step { padding: 76px 40px; color: var(--paper); background: var(--green-dark); }
+.registration-next-step-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: .9fr 1.1fr; gap: 8%; align-items: start; }
+.registration-next-step .eyebrow { margin-bottom: 20px; color: var(--lime); }
+.registration-next-step h2 { max-width: 470px; color: var(--paper); font: 600 clamp(39px,5vw,62px)/1.04 var(--font-display); letter-spacing: -.07em; }
+.registration-next-step h2 em { color: var(--lime); font-family: Georgia,serif; font-weight: 400; }
+.registration-next-step-copy > p { max-width: 650px; color: rgba(245,243,237,.76); font-size: 12px; line-height: 1.8; }
+.registration-next-step-actions { display: flex; flex-wrap: wrap; gap: 12px 25px; margin-top: 24px; }
+.registration-next-step-actions a { padding-bottom: 5px; border-bottom: 1px solid rgba(211,239,115,.55); color: var(--lime); font-size: 11px; font-weight: 600; }
+.registration-next-step-actions a:hover { color: var(--orange); }
 .registration-footer .footer-note { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (min-width: 1400px) {
@@ -338,6 +347,12 @@ h2 em { color: var(--green); }
   .registration-table th, .registration-table td { padding: 12px 8px; font-size: 11px; }
   .registration-source-note { margin-top: 60px; padding: 25px 20px; }
   .registration-source-note > p:not(.eyebrow) { font-size: 11px; }
+  .registration-next-step { padding: 58px 24px; }
+  .registration-next-step-inner { display: block; }
+  .registration-next-step h2 { max-width: 360px; font-size: 43px; }
+  .registration-next-step-copy { margin-top: 26px; }
+  .registration-next-step-copy > p { font-size: 11px; }
+  .registration-next-step-actions { gap: 14px 20px; }
   .registration-footer .footer-note { grid-column: 2; grid-row: 1; max-width: 130px; }
   .registration-footer > p:not(.disclaimer) { grid-row: 2; }
 }
