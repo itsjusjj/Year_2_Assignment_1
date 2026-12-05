@@ -34,6 +34,45 @@ const organInfo = {
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const organTabs = [...document.querySelectorAll(".organ-tab")];
 
+function initializeSectionAnimations() {
+  if (!window.anime) return;
+
+  const revealGroups = [
+    { trigger: ".section-heading", targets: ".section-heading > *" },
+    { trigger: ".explorer", targets: ".explorer-sidebar, .organ-card" },
+    { trigger: ".everyday-inner", targets: ".everyday-heading, .habit-list" },
+    { trigger: ".goal-content", targets: ".goal-content > *" }
+  ];
+
+  revealGroups.forEach(({ trigger, targets }) => {
+    const triggerElement = document.querySelector(trigger);
+    const animatedElements = document.querySelectorAll(targets);
+    if (!triggerElement || animatedElements.length === 0) return;
+
+    const reveal = () => anime({
+      targets: animatedElements,
+      opacity: [0.55, 1],
+      translateY: [20, 0],
+      duration: 650,
+      delay: anime.stagger(100),
+      easing: "easeOutQuad"
+    });
+
+    if (!("IntersectionObserver" in window)) {
+      reveal();
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      reveal();
+    }, { threshold: 0.15 });
+
+    observer.observe(triggerElement);
+  });
+}
+
 function initializeBrainViewer() {
   const stage = document.querySelector("#brain-viewer");
   const status = document.querySelector("#brain-status-text");
@@ -476,23 +515,11 @@ if (!reducedMotion) {
       loop: true,
       easing: "linear"
     });
+    initializeSectionAnimations();
   }
 
   if (window.gsap) {
-    if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
     gsap.from(".hero-copy > *", { y: 22, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power2.out" });
     gsap.from(".brain-viewer", { y: 24, opacity: 0, duration: 1, delay: 0.2, ease: "power2.out" });
-
-    if (window.ScrollTrigger) {
-      gsap.utils.toArray(".section-heading, .explorer, .everyday-heading, .habit-list, .goal-content").forEach((element) => {
-        gsap.from(element, {
-          y: 28,
-          opacity: 0,
-          duration: 0.75,
-          ease: "power2.out",
-          scrollTrigger: { trigger: element, start: "top 84%", once: true }
-        });
-      });
-    }
   }
 }

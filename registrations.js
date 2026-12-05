@@ -123,3 +123,71 @@ longTermChangeElement.replaceChildren(
   longTermChangePercentage
 );
 pointElements.at(-1).dispatchEvent(new Event("mouseenter"));
+
+function animateWhenVisible(element, animation) {
+  if (!("IntersectionObserver" in window)) {
+    animation();
+    return;
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    animation();
+  }, { threshold: 0.15 });
+
+  observer.observe(element);
+}
+
+function initializeRegistrationAnimations() {
+  if (!window.anime || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const line = chart.querySelector(".registration-line");
+  const area = chart.querySelector(".registration-area");
+  const chartCard = chart.closest(".registration-chart-card");
+  const lineLength = line.getTotalLength();
+  line.style.strokeDasharray = String(lineLength);
+  line.style.strokeDashoffset = String(lineLength);
+  area.style.opacity = "0";
+  pointElements.forEach((point) => {
+    point.style.opacity = "0";
+  });
+
+  animateWhenVisible(chartCard, () => {
+    anime.timeline()
+      .add({
+        targets: line,
+        strokeDashoffset: [lineLength, 0],
+        duration: 1400,
+        easing: "easeInOutSine"
+      })
+      .add({
+        targets: area,
+        opacity: [0, 1],
+        duration: 650,
+        easing: "easeOutQuad"
+      }, "-=650")
+      .add({
+        targets: pointElements,
+        opacity: [0, 1],
+        duration: 350,
+        delay: anime.stagger(65),
+        easing: "easeOutQuad"
+      }, "-=500");
+  });
+
+  const nextStep = document.querySelector(".registration-next-step");
+  const nextStepContent = nextStep.querySelectorAll(".eyebrow, h2, .registration-next-step-copy > p, .registration-next-step-actions a");
+  animateWhenVisible(nextStep, () => {
+    anime({
+      targets: nextStepContent,
+      opacity: [0.6, 1],
+      translateY: [12, 0],
+      duration: 550,
+      delay: anime.stagger(80),
+      easing: "easeOutQuad"
+    });
+  });
+}
+
+initializeRegistrationAnimations();
