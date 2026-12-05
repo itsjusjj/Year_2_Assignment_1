@@ -48,26 +48,26 @@ h1, h2, h3, p { margin-top: 0; }
 .round-link:hover .round-link-icon { transform: translateY(3px); }
 .hero-note { display: flex; align-items: center; gap: 9px; margin: 63px 0 0; color: #7a8077; font: 10px var(--font-mono); }
 .note-dash { width: 22px; height: 1px; background: var(--orange); }
-.hero-art { position: relative; min-height: 550px; margin-top: -1px; }
-.body-illustration { position: absolute; width: min(100%, 400px); height: 560px; top: 0; left: 50%; transform: translateX(-50%); overflow: visible; }
-.body-halo { fill: #e9e9d8; }
-.body-shape { fill: url(#bodyFill); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
-.body-line { fill: none; stroke: rgba(32,45,41,.25); stroke-width: 1; }
-.organ { fill: var(--green); stroke: var(--paper); stroke-width: 1.4; }
-.organ.heart { fill: var(--orange); }
-.body-orbit { position: absolute; border: 1px solid rgba(36,92,75,.22); border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%,-50%); pointer-events: none; }
-.orbit-one { width: 458px; height: 458px; }
-.orbit-two { width: 530px; height: 530px; border-style: dashed; opacity: .7; }
+.hero-art { position: relative; min-height: 610px; margin-top: -1px; display: flex; flex-direction: column; }
+.brain-viewer { position: relative; flex: 1; min-height: 470px; margin-top: 41px; overflow: hidden; }
+.brain-viewer-glow { position: absolute; width: min(78%, 390px); aspect-ratio: 1; top: 50%; left: 50%; transform: translate(-50%,-50%); border-radius: 50%; background: radial-gradient(circle, #e8e9d6 0 42%, rgba(232,233,214,.45) 64%, transparent 72%); }
+.viewer-orbit { position: absolute; z-index: 0; top: 50%; left: 50%; width: min(94%, 450px); aspect-ratio: 1; transform: translate(-50%,-50%); border: 1px solid rgba(36,92,75,.2); border-radius: 50%; pointer-events: none; }
+.viewer-orbit.orbit-two { width: min(100%, 510px); border-style: dashed; opacity: .65; }
+#brain-canvas { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+.brain-viewer-status { position: absolute; z-index: 2; top: 50%; left: 50%; display: flex; align-items: center; gap: 10px; width: max-content; max-width: 82%; padding: 11px 15px; transform: translate(-50%,-50%); border: 1px solid rgba(36,92,75,.18); border-radius: 30px; color: var(--green); background: rgba(245,243,237,.93); font: 9px var(--font-mono); text-align: center; }
+.brain-viewer.is-ready .brain-viewer-status { opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+.brain-viewer.has-error .brain-viewer-status { max-width: 86%; width: 310px; justify-content: center; border-radius: 8px; line-height: 1.6; }
+.brain-viewer.has-error .loading-mark { display: none; }
+.loading-mark { width: 10px; height: 10px; flex: 0 0 10px; border: 1px solid rgba(36,92,75,.3); border-top-color: var(--orange); border-radius: 50%; animation: brain-load-spin .8s linear infinite; }
+@keyframes brain-load-spin { to { transform: rotate(1turn); } }
+.model-toolbar { min-height: 34px; margin: 0 4% 4px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.model-file, .model-hint { color: #788176; font: 8px var(--font-mono); letter-spacing: .04em; }
+.model-reset { padding: 4px 0 4px 7px; border: 0; color: var(--green); background: transparent; font-size: 10px; }
+.model-reset:hover:not(:disabled) { color: var(--orange); }
+.model-reset:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.model-reset:disabled { opacity: .5; cursor: default; }
 .art-caption { position: absolute; z-index: 1; left: 4%; right: 4%; display: flex; justify-content: space-between; color: var(--green); font: 9px var(--font-mono); letter-spacing: .04em; }
 .art-caption-top { top: 22px; }
-.art-caption-bottom { bottom: 1px; color: #69736a; }
-.art-number { position: absolute; right: 2%; bottom: -34px; color: var(--orange); font: 10px var(--font-mono); }
-.body-marker { position: absolute; z-index: 2; width: 34px; height: 34px; padding: 0; border: 1px solid rgba(36,92,75,.4); background: rgba(245,243,237,.82); border-radius: 50%; display: grid; place-items: center; transition: transform .2s ease, background .2s ease; }
-.body-marker:hover, .body-marker:focus-visible { transform: scale(1.2); background: var(--lime); }
-.body-marker span { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
-.marker-brain { top: 21%; left: 59%; }
-.marker-heart { top: 39%; left: 56%; }
-.marker-lungs { top: 36%; left: 44%; }
 .hero-side-label { position: absolute; top: 50%; right: 2%; writing-mode: vertical-rl; color: #8c9389; font: 9px var(--font-mono); letter-spacing: .1em; }
 
 .intro-strip { min-height: 90px; padding: 20px 10.2%; color: var(--paper); background: var(--green); display: flex; align-items: center; justify-content: center; gap: clamp(16px,3vw,45px); position: relative; }
@@ -174,10 +174,8 @@ h2 em { color: var(--green); }
   .site-header { padding: 0 4%; }
   .main-nav { gap: 20px; margin-left: 0; }
   .hero { padding: 50px 7% 55px; min-height: 650px; }
-  .body-illustration { height: 510px; }
-  .hero-art { min-height: 510px; }
-  .orbit-one { width: 390px; height: 390px; }
-  .orbit-two { width: 455px; height: 455px; }
+  .hero-art { min-height: 590px; }
+  .brain-viewer { min-height: 450px; }
   .hero-note { margin-top: 44px; }
   .explorer { grid-template-columns: 170px 1fr; }
   .organ-card { grid-template-columns: .82fr 1.18fr; }
@@ -196,18 +194,15 @@ h2 em { color: var(--green); }
   .hero h1 { font-size: clamp(58px,15vw,82px); }
   .hero-intro { max-width: 330px; font-size: 14px; }
   .hero-note { margin-top: 28px; }
-  .hero-art { width: 100%; min-height: 440px; margin-top: 24px; }
-  .body-illustration { width: 330px; height: 450px; top: 0; }
-  .body-orbit { top: 48%; }
-  .orbit-one { width: 340px; height: 340px; }
-  .orbit-two { width: 400px; height: 400px; }
+  .hero-art { width: 100%; min-height: 0; margin-top: 24px; }
+  .brain-viewer { height: 420px; min-height: 0; flex: none; margin-top: 35px; }
+  .viewer-orbit { width: min(94%, 360px); }
+  .viewer-orbit.orbit-two { width: min(100%, 410px); }
+  .model-toolbar { min-height: 48px; margin: 0 2%; flex-wrap: wrap; gap: 5px 12px; }
+  .model-file, .model-hint { font-size: 7px; }
+  .model-reset { font-size: 9px; }
   .art-caption { left: 2%; right: 2%; }
   .art-caption-top { top: 7px; }
-  .art-caption-bottom { bottom: 1px; }
-  .art-number { bottom: -25px; }
-  .marker-brain { top: 19%; left: 59%; }
-  .marker-heart { top: 39%; left: 55%; }
-  .marker-lungs { top: 35%; left: 41%; }
   .hero-side-label { display: none; }
   .intro-strip { min-height: 82px; padding: 17px 22px; flex-wrap: wrap; gap: 8px 13px; justify-content: flex-start; }
   .intro-strip p { font-size: 13px; }
@@ -258,4 +253,5 @@ h2 em { color: var(--green); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .loading-mark { animation: none; }
 }

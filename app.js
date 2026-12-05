@@ -33,8 +33,158 @@ const organInfo = {
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const organTabs = [...document.querySelectorAll(".organ-tab")];
-const bodyMarkers = [...document.querySelectorAll(".body-marker")];
-const organCard = document.querySelector(".organ-card");
+
+function initializeBrainViewer() {
+  const stage = document.querySelector("#brain-viewer");
+  const status = document.querySelector("#brain-status-text");
+  const resetButton = document.querySelector("#brain-reset");
+  const setError = (message, error) => {
+    stage.classList.add("has-error");
+    status.textContent = message;
+    if (error) console.error("Brain 3D viewer:", error);
+  };
+
+  if (!window.THREE?.FBXLoader || !window.THREE?.OrbitControls) {
+    setError("The 3D viewer libraries could not load. Check your connection and reload.");
+    return;
+  }
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas: document.querySelector("#brain-canvas"),
+      alpha: true,
+      antialias: true,
+      powerPreference: "high-performance"
+    });
+  } catch (error) {
+    setError("WebGL is unavailable in this browser, so the 3D model cannot be displayed.", error);
+    return;
+  }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 10000);
+  scene.add(new THREE.HemisphereLight(0xfff8eb, 0x536e65, 1.7));
+
+  const keyLight = new THREE.DirectionalLight(0xffdfc5, 2.4);
+  keyLight.position.set(3, 5, 6);
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xd3efcf, 1.5);
+  fillLight.position.set(-5, 1, -3);
+  scene.add(fillLight);
+
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = !reducedMotion;
+  controls.enablePan = false;
+  controls.autoRotate = !reducedMotion;
+  controls.autoRotateSpeed = 0.7;
+  controls.addEventListener("start", () => {
+    controls.autoRotate = false;
+  });
+
+  const resizeViewer = () => {
+    const { width, height } = stage.getBoundingClientRect();
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  };
+
+  if (window.ResizeObserver) {
+    const resizeObserver = new ResizeObserver(resizeViewer);
+    resizeObserver.observe(stage);
+  } else {
+    window.addEventListener("resize", resizeViewer);
+  }
+  resizeViewer();
+
+  const loader = new THREE.FBXLoader();
+  loader.load(
+    "./Assets/Brain.fbx",
+    (brain) => {
+      const bounds = new THREE.Box3().setFromObject(brain);
+      if (bounds.isEmpty()) {
+        setError("The brain model file is empty or could not be displayed.");
+        return;
+      }
+
+      const center = bounds.getCenter(new THREE.Vector3());
+      const size = bounds.getSize(new THREE.Vector3());
+      const largestDimension = Math.max(size.x, size.y, size.z);
+      if (!Number.isFinite(largestDimension) || largestDimension <= 0) {
+        setError("The brain model has invalid dimensions and could not be displayed.");
+        return;
+      }
+
+      const meshes = [];
+      brain.traverse((object) => {
+        if (object.isMesh) meshes.push(object);
+      });
+      if (!meshes.length) {
+        setError("The brain model file does not contain any displayable geometry.");
+        return;
+      }
+
+      const pointMaterial = new THREE.PointsMaterial({
+        color: 0xc77668,
+        size: 1.5,
+        sizeAttenuation: true,
+        transparent: true,
+        opacity: 0.88,
+        depthWrite: false
+      });
+      meshes.forEach((mesh) => {
+        const points = new THREE.Points(mesh.geometry, pointMaterial.clone());
+        points.position.copy(mesh.position);
+        points.quaternion.copy(mesh.quaternion);
+        points.scale.copy(mesh.scale);
+        mesh.parent.add(points);
+        mesh.visible = false;
+      });
+
+      brain.position.sub(center);
+      scene.add(brain);
+
+      camera.near = largestDimension / 1000;
+      camera.far = largestDimension * 20;
+      camera.position.set(0, 0, largestDimension * 1.75);
+      camera.updateProjectionMatrix();
+      controls.target.set(0, 0, 0);
+      controls.minDistance = largestDimension * 0.65;
+      controls.maxDistance = largestDimension * 5;
+      controls.update();
+      controls.saveState();
+
+      resetButton.disabled = false;
+      stage.classList.add("is-ready");
+      status.textContent = "3D brain model ready.";
+      renderer.setAnimationLoop(() => {
+        controls.update();
+        renderer.render(scene, camera);
+      });
+    },
+    (progress) => {
+      if (progress.lengthComputable) {
+        status.textContent = `Loading brain model · ${Math.round((progress.loaded / progress.total) * 100)}%`;
+      }
+    },
+    (error) => {
+      setError("Could not load Assets/Brain.fbx. Run this site on a local server and reload.", error);
+    }
+  );
+
+  resetButton.addEventListener("click", () => {
+    controls.reset();
+    controls.autoRotate = !reducedMotion;
+  });
+}
+
+initializeBrainViewer();
 
 function selectOrgan(name) {
   const info = organInfo[name];
@@ -67,10 +217,6 @@ function selectOrgan(name) {
 }
 
 organTabs.forEach((tab) => tab.addEventListener("click", () => selectOrgan(tab.dataset.organ)));
-bodyMarkers.forEach((marker) => marker.addEventListener("click", () => {
-  selectOrgan(marker.dataset.organ);
-  document.querySelector("#body-map").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-}));
 
 const habitMessages = {
   move: "Nice choice. Find a moment for movement that feels comfortable for you.",
@@ -94,17 +240,7 @@ document.querySelectorAll(".habit-item").forEach((item) => {
 if (!reducedMotion) {
   if (window.anime) {
     anime({
-      targets: ".body-marker span",
-      scale: [1, 1.8],
-      opacity: [1, 0.55],
-      delay: anime.stagger(350),
-      duration: 1100,
-      direction: "alternate",
-      loop: true,
-      easing: "easeInOutSine"
-    });
-    anime({
-      targets: ".orbit-two",
+      targets: ".viewer-orbit.orbit-two",
       rotate: "1turn",
       duration: 50000,
       loop: true,
@@ -115,7 +251,7 @@ if (!reducedMotion) {
   if (window.gsap) {
     if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
     gsap.from(".hero-copy > *", { y: 22, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power2.out" });
-    gsap.from(".body-illustration", { y: 24, opacity: 0, duration: 1, delay: 0.2, ease: "power2.out" });
+    gsap.from(".brain-viewer", { y: 24, opacity: 0, duration: 1, delay: 0.2, ease: "power2.out" });
 
     if (window.ScrollTrigger) {
       gsap.utils.toArray(".section-heading, .explorer, .everyday-heading, .habit-list, .goal-content").forEach((element) => {
