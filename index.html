@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <meta name="description" content="An interactive guide to your body's everyday systems and the small habits that support your health.">
+    <title>In Good Shape — A guide to your body</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="In Good Shape home">
+        <span class="wordmark-icon" aria-hidden="true">+</span>
+        <span>in good shape<span class="wordmark-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#body-map">Explore your body</a>
+        <a href="#everyday">Everyday care</a>
+        <a class="nav-goal" href="#goal-3">The bigger picture <span aria-hidden="true">↗</span></a>
+      </nav>
+      <a class="header-cta" href="#body-map">Start exploring <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A field guide to feeling well</p>
+          <h1>Your body is<br>pretty <em>amazing.</em></h1>
+          <p class="hero-intro">A little more understanding can go a long way. Get to know the systems working for you, and discover small ways to care for them.</p>
+          <a class="round-link" href="#body-map">
+            <span class="round-link-icon" aria-hidden="true">↓</span>
+            <span>Take a closer look</span>
+          </a>
+          <p class="hero-note"><span class="note-dash"></span> A curious starting point, not a medical diagnosis.</p>
+        </div>
+
+        <div class="hero-art" aria-label="Illustration of the human body with interactive points">
+          <div class="art-caption art-caption-top"><span>01 — YOUR BODY</span><span>Made to keep going</span></div>
+          <div class="body-orbit orbit-one"></div>
+          <div class="body-orbit orbit-two"></div>
+          <svg class="body-illustration" viewBox="0 0 420 590" role="img" aria-labelledby="body-title body-desc">
+            <title id="body-title">Interactive body map</title>
+            <desc id="body-desc">A line illustration of a person. Choose one of the three highlighted points to learn about your brain, heart, or lungs.</desc>
+            <defs>
+              <linearGradient id="bodyFill" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#f8c7a6"></stop>
+                <stop offset="1" stop-color="#e7a98c"></stop>
+              </linearGradient>
+            </defs>
+            <circle class="body-halo" cx="210" cy="295" r="205"></circle>
+            <path class="body-shape" d="M170 58c0-25 16-43 40-43s40 18 40 43v14c0 24-16 42-40 42s-40-18-40-42V58Zm-19 80c13-8 29-12 59-12s46 4 59 12l34 26c11 9 18 23 19 39l7 109c1 13-7 23-19 24-11 0-19-8-20-20l-7-90-12-10 5 88 17 166c1 13-7 23-19 24-12 1-21-7-22-19l-15-139h-14l-15 139c-1 12-10 20-22 19-12-1-20-11-19-24l17-166 5-88-12 10-7 90c-1 12-9 20-20 20-12-1-20-11-19-24l7-109c1-16 8-30 19-39l34-26Z"></path>
+            <path class="body-line" d="M210 130v263M158 164l-19 155m132-155 19 155M179 416l-8 94m80-94 8 94"></path>
+            <path class="organ brain" d="M195 65c-7-9-18-3-16 6-7 5-2 16 6 16 2 9 15 9 18 1V66c-3-6-10-6-14-1Zm30 0c7-9 18-3 16 6 7 5 2 16-6 16-2 9-15 9-18 1V66c3-6 10-6 14-1Z"></path>
+            <path class="organ lungs" d="M198 171c-12-9-20 1-25 20l-9 39c-2 10 5 15 14 12 13-4 22-18 22-35v-36Zm24 0c12-9 20 1 25 20l9 39c2 10-5 15-14 12-13-4-22-18-22-35v-36Z"></path>
+            <path class="organ heart" d="M210 201c-9-12-26-8-26 7 0 14 26 31 26 31s26-17 26-31c0-15-17-19-26-7Z"></path>
+          </svg>
+          <button class="body-marker marker-brain" type="button" data-organ="brain" aria-label="Learn about your brain"><span></span></button>
+          <button class="body-marker marker-heart" type="button" data-organ="heart" aria-label="Learn about your heart"><span></span></button>
+          <button class="body-marker marker-lungs" type="button" data-organ="lungs" aria-label="Learn about your lungs"><span></span></button>
+          <div class="art-caption art-caption-bottom"><span>Three places to begin</span><span>Click a pulse to explore ↗</span></div>
+          <span class="art-number" aria-hidden="true">A / 01</span>
+        </div>
+        <div class="hero-side-label" aria-hidden="true">AN EVERYDAY GUIDE TO YOU</div>
+      </section>
+
+      <section class="intro-strip" aria-label="A note about health">
+        <p>Health isn’t a finish line.</p>
+        <span class="strip-star" aria-hidden="true">✳</span>
+        <p>It’s the small things we do for ourselves, every day.</p>
+        <span class="strip-index">A BETTER KIND OF BODY KNOW-HOW&nbsp; / &nbsp;01</span>
+      </section>
+
+      <section class="explore-section section-wrap" id="body-map">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="section-index">01</span> The body, up close</p>
+            <h2>Small parts.<br><em>Big teamwork.</em></h2>
+          </div>
+          <p class="section-lede">Your body is a team of systems, always talking and adapting. Pick a player to see what it does—and one simple way to support it.</p>
+        </div>
+
+        <div class="explorer">
+          <div class="explorer-sidebar">
+            <p class="mini-label">CHOOSE A SYSTEM</p>
+            <button class="organ-tab is-active" type="button" data-organ="heart" aria-pressed="true">
+              <span class="tab-number">01</span><span class="tab-name">Heart</span><span class="tab-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="organ-tab" type="button" data-organ="lungs" aria-pressed="false">
+              <span class="tab-number">02</span><span class="tab-name">Lungs</span><span class="tab-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="organ-tab" type="button" data-organ="brain" aria-pressed="false">
+              <span class="tab-number">03</span><span class="tab-name">Brain</span><span class="tab-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="sidebar-note">
+              <span class="sidebar-note-icon" aria-hidden="true">✳</span>
+              <p>Every body is different. Think of these as conversation starters, not rules.</p>
+            </div>
+          </div>
+          <article class="organ-card" aria-live="polite" aria-atomic="true">
+            <div class="organ-card-art" id="organ-art">
+              <span class="card-orbit card-orbit-one"></span>
+              <span class="card-orbit card-orbit-two"></span>
+              <span class="organ-symbol" id="organ-symbol" aria-hidden="true">♡</span>
+              <span class="art-label art-label-top" id="organ-art-label">THE CIRCULATORY SYSTEM</span>
+              <span class="art-label art-label-bottom">ALWAYS ON YOUR SIDE</span>
+              <span class="art-coordinate">06° / 24°</span>
+            </div>
+            <div class="organ-copy">
+              <div class="organ-copy-top"><span class="mini-label" id="organ-kicker">01 — KEEPING TIME</span><span class="status-chip"><span></span> ON THE JOB</span></div>
+              <h3 id="organ-title">Your heart</h3>
+              <p class="organ-description" id="organ-description">About the size of your fist, your heart moves blood around your body. That blood carries oxygen and nutrients where they’re needed.</p>
+              <div class="care-tip"><span class="tip-icon" aria-hidden="true">↗</span><div><span class="mini-label">A KIND THING TO TRY</span><p id="organ-tip">Find movement you enjoy. A walk, a dance break, or a bike ride all count.</p></div></div>
+              <p class="fact-line" id="organ-fact">Your heart beats around 100,000 times a day on average.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="everyday-section" id="everyday">
+        <div class="everyday-inner section-wrap">
+          <div class="everyday-heading">
+            <p class="eyebrow"><span class="section-index">02</span> Tiny steps, real care</p>
+            <h2>Good health lives<br>in the <em>everyday.</em></h2>
+            <p>There’s no perfect routine. Start with one small thing that feels possible for you today.</p>
+            <span class="everyday-scribble" aria-hidden="true">↘</span>
+          </div>
+          <div class="habit-list" aria-label="Choose an everyday care idea">
+            <button class="habit-item" type="button" data-habit="move" aria-pressed="false">
+              <span class="habit-icon icon-move" aria-hidden="true">↗</span>
+              <span class="habit-content"><span class="habit-title">Move in a way that feels good</span><span class="habit-detail">Stretch, stroll, dance—make it yours.</span></span>
+              <span class="habit-check" aria-hidden="true">+</span>
+            </button>
+            <button class="habit-item" type="button" data-habit="rest" aria-pressed="false">
+              <span class="habit-icon icon-rest" aria-hidden="true">☾</span>
+              <span class="habit-content"><span class="habit-title">Make room for rest</span><span class="habit-detail">A pause is productive, too.</span></span>
+              <span class="habit-check" aria-hidden="true">+</span>
+            </button>
+            <button class="habit-item" type="button" data-habit="connect" aria-pressed="false">
+              <span class="habit-icon icon-connect" aria-hidden="true">◎</span>
+              <span class="habit-content"><span class="habit-title">Check in with someone</span><span class="habit-detail">Connection can be a kind of care.</span></span>
+              <span class="habit-check" aria-hidden="true">+</span>
+            </button>
+            <button class="habit-item" type="button" data-habit="help" aria-pressed="false">
+              <span class="habit-icon icon-help" aria-hidden="true">✳</span>
+              <span class="habit-content"><span class="habit-title">Ask for help when you need it</span><span class="habit-detail">A trusted person or health professional can help.</span></span>
+              <span class="habit-check" aria-hidden="true">+</span>
+            </button>
+            <div class="habit-feedback" id="habit-feedback" aria-live="polite">Pick one to make it your small step for today.</div>
+          </div>
+        </div>
+        <p class="section-side-note" aria-hidden="true">NO PERFECT ROUTINE REQUIRED — 02</p>
+      </section>
+
+      <section class="goal-section" id="goal-3">
+        <div class="goal-topline"><span>THE BIGGER PICTURE</span><span>UNITED NATIONS&nbsp; / &nbsp;SDG 03</span></div>
+        <div class="goal-content">
+          <div class="goal-number" aria-label="Goal 3">03<span>.</span></div>
+          <div class="goal-copy">
+            <p class="eyebrow"><span class="goal-dot"></span> Good health &amp; well-being</p>
+            <h2>Healthy people.<br><em>Stronger futures.</em></h2>
+            <p>The UN Department of Economic and Social Affairs (UN DESA) supports follow-up on the Sustainable Development Goals. Goal 3 is a global commitment to ensure healthy lives and promote well-being for everyone, at every age—including better access to care, preventing illness, and supporting mental health.</p>
+            <a class="goal-link" href="https://www.un.org/sustainabledevelopment/health/" target="_blank" rel="noreferrer">Explore the UN’s Goal 3 <span aria-hidden="true">↗</span></a>
+            <a class="goal-link goal-link-secondary" href="https://sdgs.un.org/goals/goal3" target="_blank" rel="noreferrer">See Goal 3 with UN DESA <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="goal-aside"><span class="goal-aside-mark" aria-hidden="true">✳</span><p>Better health is personal—and it’s something we can work toward together.</p><span class="goal-aside-caption">A GLOBAL GOAL. A HUMAN THING.</span></div>
+        </div>
+        <div class="goal-bottom"><span>GOOD HEALTH IS A SHARED FOUNDATION</span><span>TAKE CARE OUT THERE&nbsp; <b>♥</b></span></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="#top"><span class="wordmark-icon" aria-hidden="true">+</span><span>in good shape<span class="wordmark-period">.</span></span></a>
+      <p>Curiosity is a good place to start.</p>
+      <span class="footer-note">MADE FOR EVERY BODY&nbsp; ✳</span>
+      <p class="disclaimer">This guide is for general information only and isn’t a substitute for professional medical advice. If you have health concerns, contact a qualified healthcare professional.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
