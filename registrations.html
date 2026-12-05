@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <meta name="description" content="Explore the yearly trend in patients registered with GP practices in England, using official NHS statistics.">
+    <title>GP registration trends — In Good Shape</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="registration-page">
+    <header class="site-header">
+      <a class="wordmark" href="index.html#top" aria-label="In Good Shape home">
+        <span class="wordmark-icon" aria-hidden="true">+</span>
+        <span>in good shape<span class="wordmark-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#body-map">Explore your body</a>
+        <a href="index.html#everyday">Everyday care</a>
+        <a href="registrations.html" aria-current="page">GP list trends</a>
+        <a class="nav-goal" href="index.html#goal-3">The bigger picture <span aria-hidden="true">↗</span></a>
+      </nav>
+      <a class="header-cta" href="index.html#body-map">Back to the brain <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="registration-hero">
+        <div class="registration-hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> England · November snapshots</p>
+          <h1>How GP lists<br><em>have changed.</em></h1>
+          <p class="registration-lede">A decade of NHS figures shows how many people were registered with a GP practice in England each November.</p>
+          <a class="round-link" href="#registration-trend">
+            <span class="round-link-icon" aria-hidden="true">↓</span>
+            <span>Explore the trend</span>
+          </a>
+        </div>
+        <aside class="registration-latest" aria-label="Latest GP registration total">
+          <p class="registration-latest-label">LATEST SNAPSHOT <span>01 NOV 2026</span></p>
+          <strong id="registration-latest-total">62,878,777</strong>
+          <p>patients registered with GP practices in England</p>
+          <div class="registration-latest-rule"></div>
+          <div class="registration-change">
+            <span>Change since November 2017</span>
+            <strong id="registration-long-change">+4,067,490 <small>(+6.9%)</small></strong>
+          </div>
+        </aside>
+      </section>
+
+      <section class="registration-trend-section" id="registration-trend">
+        <div class="registration-content">
+          <div class="registration-section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> The long view · 2017–2026</p>
+              <h2>More people on GP lists,<br><em>with a recent dip.</em></h2>
+            </div>
+            <p class="registration-heading-note">Focus, hover, or tap a point to inspect that year. The figures are point-in-time totals, not new registrations counted during the year.</p>
+          </div>
+
+          <figure class="registration-chart-card">
+            <div class="registration-chart-topline">
+              <span>REGISTERED PATIENTS · ENGLAND</span>
+              <span>SNAPSHOT EACH 1 NOVEMBER</span>
+            </div>
+            <svg id="registration-chart" viewBox="0 0 1000 460" role="img" aria-labelledby="registration-chart-title registration-chart-description">
+              <title id="registration-chart-title">Patients registered with GP practices in England, November 2017 to November 2026</title>
+              <desc id="registration-chart-description">An interactive line chart of annual NHS England patient-list totals. Use the data table below for exact figures.</desc>
+            </svg>
+            <div class="registration-readout" id="registration-readout" role="status" aria-live="polite">
+              November 2026: 62,878,777 patients registered in England.
+            </div>
+            <figcaption class="registration-chart-caption">The sharp fall in the latest year should be read alongside NHS England’s note about work to address patient-list inflation.</figcaption>
+          </figure>
+
+          <section class="registration-data-section" aria-labelledby="registration-data-title">
+            <div class="registration-data-heading">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> Exact figures</p>
+                <h2 id="registration-data-title">The yearly snapshots.</h2>
+              </div>
+              <p>Each number is the total registered-patient count reported for England on 1 November.</p>
+            </div>
+            <div class="registration-table-wrap">
+              <table class="registration-table" id="registration-data">
+                <caption>Patients registered at a GP practice in England, November snapshots 2017–2026</caption>
+                <thead>
+                  <tr><th scope="col">Snapshot</th><th scope="col">Patients registered</th><th scope="col">NHS source</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-year="2017"><th scope="row">November 2017</th><td data-value="58811287">58,811,287</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2017" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2018"><th scope="row">November 2018</th><td data-value="59503377">59,503,377</td><td><a href="https://files.digital.nhs.uk/6C/CD5E28/gp-reg-pat-prac-all-nov-18.csv" target="_blank" rel="noreferrer">Totals CSV ↗</a></td></tr>
+                  <tr data-year="2019"><th scope="row">November 2019</th><td data-value="60224288">60,224,288</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2019" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2020"><th scope="row">November 2020</th><td data-value="60528446">60,528,446</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2020" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2021"><th scope="row">November 2021</th><td data-value="61300225">61,300,225</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2021" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2022"><th scope="row">November 2022</th><td data-value="62099073">62,099,073</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2022" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2023"><th scope="row">November 2023</th><td data-value="62949472">62,949,472</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2023" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2024"><th scope="row">November 2024</th><td data-value="63669331">63,669,331</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2024" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2025"><th scope="row">November 2025</th><td data-value="63947100">63,947,100</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2025" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2026"><th scope="row">November 2026</th><td data-value="62878777">62,878,777</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2026" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="registration-source-note">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> About the data</p>
+            <h2>List size is not the same as registrations made.</h2>
+            <p>The API in the brief is for GP practices to submit patient-transfer management information. NHS England says it uses HTTP POST and does not let users read submitted data. This page instead uses the official <a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice" target="_blank" rel="noreferrer">Patients Registered at a GP Practice</a> statistics to chart the number of people on GP lists.</p>
+            <p>The NHS changed the data source from NHAIS to PDS in 2024. The November 2026 release also reports work to address patient-list inflation. These changes are important context when interpreting the trend.</p>
+            <a class="registration-api-link" href="https://www.api.gov.uk/nd/gp-registrations-management-information/#gp-registrations-management-information-api" target="_blank" rel="noreferrer">Read the GP Registrations Management Information API details ↗</a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer registration-footer">
+      <a class="wordmark footer-wordmark" href="index.html#top"><span class="wordmark-icon" aria-hidden="true">+</span><span>in good shape<span class="wordmark-period">.</span></span></a>
+      <p>Curiosity is a good place to start.</p>
+      <a class="footer-note" href="index.html#goal-3">BACK TO THE BIGGER PICTURE ↗</a>
+      <p class="disclaimer">Official NHS England data. Annual November patient-list snapshots for England; figures are not counts of new GP registrations during each calendar year.</p>
+    </footer>
+    <script src="registrations.js" defer></script>
+  </body>
+</html>

@@ -20,6 +20,7 @@
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#body-map">Explore your body</a>
         <a href="#everyday">Everyday care</a>
+        <a href="registrations.html">GP list trends</a>
         <a class="nav-goal" href="#goal-3">The bigger picture <span aria-hidden="true">↗</span></a>
       </nav>
       <a class="header-cta" href="#body-map">Start exploring <span aria-hidden="true">↘</span></a>
@@ -28,14 +29,21 @@
     <main id="top">
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> A field guide to feeling well</p>
-          <h1>Your body is<br>pretty <em>amazing.</em></h1>
-          <p class="hero-intro">A little more understanding can go a long way. Get to know the systems working for you, and discover small ways to care for them.</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A closer look at your brain</p>
+          <h1>Meet your<br><em>brain.</em></h1>
+          <p class="hero-intro">The adult brain has about 86 billion neurons, connected in networks that help us think, feel, remember, sense and move. Its regions have different specialties, but they work together.</p>
+          <div class="brain-facts" aria-label="Explore brain regions">
+            <p class="brain-fact"><button class="brain-term" type="button" data-region="frontal" aria-pressed="false">Frontal lobe</button> helps with planning, decision-making and voluntary movement.</p>
+            <p class="brain-fact"><button class="brain-term" type="button" data-region="temporal" aria-pressed="false">Temporal lobes</button> help process sound and contribute to language and memory.</p>
+            <p class="brain-fact"><button class="brain-term" type="button" data-region="cerebellum" aria-pressed="false">Cerebellum</button> fine-tunes balance and coordinated movement.</p>
+            <p class="brain-fact"><button class="brain-term" type="button" data-region="brainstem" aria-pressed="false">Brainstem</button> connects the brain and spinal cord and helps regulate breathing and heart rate.</p>
+            <p class="brain-instruction" id="brain-selection-status" aria-live="polite">Click an area name to focus and highlight it on the 3D model. Boundaries are approximate; brain regions work together.</p>
+          </div>
           <a class="round-link" href="#body-map">
             <span class="round-link-icon" aria-hidden="true">↓</span>
-            <span>Take a closer look</span>
+            <span>Explore more of the body</span>
           </a>
-          <p class="hero-note"><span class="note-dash"></span> A starting point for curiosity, not medical advice.</p>
+          <p class="hero-note"><span class="note-dash"></span> For learning and curiosity—not a medical diagnosis.</p>
         </div>
 
         <div class="hero-art" aria-label="Interactive 3D brain model">
@@ -52,7 +60,7 @@
           </div>
           <div class="model-toolbar">
             <span class="model-file">ASSET / BRAIN.FBX</span>
-            <span class="model-hint">DRAG TO ROTATE · SCROLL TO ZOOM</span>
+            <span class="model-hint" id="brain-region-status" aria-live="polite">SELECT AN AREA IN THE TEXT</span>
             <button class="model-reset" id="brain-reset" type="button" disabled>Reset view <span aria-hidden="true">↺</span></button>
           </div>
         </div>
@@ -157,6 +165,7 @@
             <p>The UN Department of Economic and Social Affairs (UN DESA) supports follow-up on the Sustainable Development Goals. Goal 3 is a global commitment to ensure healthy lives and promote well-being for everyone, at every age—including better access to care, preventing illness, and supporting mental health.</p>
             <a class="goal-link" href="https://www.un.org/sustainabledevelopment/health/" target="_blank" rel="noreferrer">Explore the UN’s Goal 3 <span aria-hidden="true">↗</span></a>
             <a class="goal-link goal-link-secondary" href="https://sdgs.un.org/goals/goal3" target="_blank" rel="noreferrer">See Goal 3 with UN DESA <span aria-hidden="true">↗</span></a>
+            <a class="goal-link goal-link-trend" href="registrations.html">Explore GP registration trends <span aria-hidden="true">↗</span></a>
           </div>
           <div class="goal-aside"><span class="goal-aside-mark" aria-hidden="true">✳</span><p>Better health is personal—and it’s something we can work toward together.</p><span class="goal-aside-caption">A GLOBAL GOAL. A HUMAN THING.</span></div>
         </div>

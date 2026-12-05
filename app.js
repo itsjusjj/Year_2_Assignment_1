@@ -37,10 +37,160 @@ const organTabs = [...document.querySelectorAll(".organ-tab")];
 function initializeBrainViewer() {
   const stage = document.querySelector("#brain-viewer");
   const status = document.querySelector("#brain-status-text");
+  const regionStatus = document.querySelector("#brain-region-status");
+  const selectionStatus = document.querySelector("#brain-selection-status");
   const resetButton = document.querySelector("#brain-reset");
+  const regionButtons = [...document.querySelectorAll(".brain-term")];
+  const regionDefinitions = {
+    frontal: {
+      title: "Frontal lobe",
+      label: "FRONTAL LOBE",
+      matches: (x, y, z) => z > 0.18 && y > -0.5,
+      direction: [0, 0.12, 1]
+    },
+    temporal: {
+      title: "Temporal lobes",
+      label: "TEMPORAL LOBES",
+      matches: (x, y) => Math.abs(x) > 0.48 && y > -0.55 && y < 0.38,
+      direction: [1, 0.08, 0.2]
+    },
+    cerebellum: {
+      title: "Cerebellum",
+      label: "CEREBELLUM",
+      matches: (x, y, z) => z < -0.18 && y < 0.18 && y > -0.75,
+      direction: [0, 0.12, -1]
+    },
+    brainstem: {
+      title: "Brainstem",
+      label: "BRAINSTEM",
+      matches: (x, y) => Math.abs(x) < 0.26 && y < -0.35,
+      direction: [0.08, 0.35, 1]
+    }
+  };
+  let regionPointSets = [];
+  let regionCenters = {};
+  let selectedRegion = null;
+  let brainReady = false;
+  let viewerError = false;
+  let modelSize = 0;
+
+  const updateRegionHighlight = (previousName, name) => {
+    regionPointSets.forEach(({ attribute, masks }) => {
+      const colors = attribute.array;
+      const previousMask = previousName && masks[previousName];
+      if (previousMask) {
+        for (let index = 0; index < previousMask.length; index += 1) {
+          if (!previousMask[index]) continue;
+          const offset = index * 3;
+          colors[offset] = baseColor.r;
+          colors[offset + 1] = baseColor.g;
+          colors[offset + 2] = baseColor.b;
+        }
+      }
+
+      const nextMask = name && masks[name];
+      if (nextMask) {
+        for (let index = 0; index < nextMask.length; index += 1) {
+          if (!nextMask[index]) continue;
+          const offset = index * 3;
+          colors[offset] = highlightColor.r;
+          colors[offset + 1] = highlightColor.g;
+          colors[offset + 2] = highlightColor.b;
+        }
+      }
+      attribute.needsUpdate = true;
+    });
+  };
+
+  const focusRegion = (name) => {
+    const definition = regionDefinitions[name];
+    const center = regionCenters[name];
+    if (!center) {
+      regionStatus.textContent = `${definition.label} · NOT FOUND`;
+      selectionStatus.textContent = `${definition.title} could not be located on the model.`;
+      return false;
+    }
+
+    controls.autoRotate = false;
+    const direction = new THREE.Vector3(...definition.direction).normalize();
+    const destination = center.clone().addScaledVector(direction, modelSize * 1.55);
+    if (!reducedMotion && window.gsap) {
+      gsap.killTweensOf(camera.position);
+      gsap.killTweensOf(controls.target);
+      gsap.to(camera.position, {
+        x: destination.x,
+        y: destination.y,
+        z: destination.z,
+        duration: 0.9,
+        ease: "power2.inOut",
+        onUpdate: () => controls.update()
+      });
+      gsap.to(controls.target, {
+        x: center.x,
+        y: center.y,
+        z: center.z,
+        duration: 0.9,
+        ease: "power2.inOut",
+        onUpdate: () => controls.update()
+      });
+    } else {
+      camera.position.copy(destination);
+      controls.target.copy(center);
+      controls.update();
+    }
+    return true;
+  };
+
+  const selectRegion = (name) => {
+    const previousRegion = selectedRegion;
+    selectedRegion = name;
+    regionButtons.forEach((button) => {
+      const active = button.dataset.region === name;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+      button.closest(".brain-fact").classList.toggle("is-active", active);
+    });
+
+    if (!name) {
+      regionStatus.textContent = "SELECT AN AREA IN THE TEXT";
+      if (brainReady) updateRegionHighlight(previousRegion, null);
+      selectionStatus.textContent = viewerError
+        ? "The 3D model is unavailable. Check the message over the viewer."
+        : "Overview restored. Select an area name to explore it.";
+      return;
+    }
+
+    if (viewerError) {
+      regionStatus.textContent = "MODEL UNAVAILABLE";
+      selectionStatus.textContent = "The 3D model is unavailable. Check the message over the viewer.";
+      return;
+    }
+
+    if (!brainReady) {
+      regionStatus.textContent = "LOADING · FOCUS WILL FOLLOW";
+      selectionStatus.textContent = `${regionDefinitions[name].title} selected. Its focus will activate when the model loads.`;
+      return;
+    }
+
+    updateRegionHighlight(previousRegion, name);
+    if (focusRegion(name)) {
+      regionStatus.textContent = `FOCUS · ${regionDefinitions[name].label}`;
+      selectionStatus.textContent = `${regionDefinitions[name].title} selected. The model is focused on it.`;
+    }
+  };
+
+  regionButtons.forEach((button) => {
+    button.addEventListener("click", () => selectRegion(button.dataset.region));
+  });
+
   const setError = (message, error) => {
+    viewerError = true;
     stage.classList.add("has-error");
     status.textContent = message;
+    if (selectedRegion) {
+      regionStatus.textContent = "MODEL UNAVAILABLE";
+      selectionStatus.textContent = "The 3D model is unavailable. Check the message over the viewer.";
+    }
     if (error) console.error("Brain 3D viewer:", error);
   };
 
@@ -49,6 +199,8 @@ function initializeBrainViewer() {
     return;
   }
 
+  const baseColor = new THREE.Color(0xc77668);
+  const highlightColor = new THREE.Color(0x78bdf1);
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
@@ -120,6 +272,7 @@ function initializeBrainViewer() {
         setError("The brain model has invalid dimensions and could not be displayed.");
         return;
       }
+      modelSize = largestDimension;
 
       const meshes = [];
       brain.traverse((object) => {
@@ -130,21 +283,83 @@ function initializeBrainViewer() {
         return;
       }
 
+      const regionSums = Object.fromEntries(
+        Object.keys(regionDefinitions).map((name) => [name, new THREE.Vector3()])
+      );
+      const regionCounts = Object.fromEntries(
+        Object.keys(regionDefinitions).map((name) => [name, 0])
+      );
+      const regionEntries = Object.entries(regionDefinitions);
+      const pointSets = [];
+      let geometryError = false;
+      meshes.forEach((mesh) => {
+        const position = mesh.geometry.attributes.position;
+        if (!position) {
+          geometryError = true;
+          return;
+        }
+
+        mesh.updateWorldMatrix(true, false);
+        const masks = Object.fromEntries(
+          Object.keys(regionDefinitions).map((name) => [name, new Uint8Array(position.count)])
+        );
+        const colors = new Float32Array(position.count * 3);
+        const point = new THREE.Vector3();
+        for (let index = 0; index < position.count; index += 1) {
+          const offset = index * 3;
+          colors[offset] = baseColor.r;
+          colors[offset + 1] = baseColor.g;
+          colors[offset + 2] = baseColor.b;
+
+          point.fromBufferAttribute(position, index)
+            .applyMatrix4(mesh.matrixWorld)
+            .sub(center);
+          const x = point.x / (size.x / 2);
+          const y = point.y / (size.y / 2);
+          const z = point.z / (size.z / 2);
+          for (let regionIndex = 0; regionIndex < regionEntries.length; regionIndex += 1) {
+            const [name, definition] = regionEntries[regionIndex];
+            if (!definition.matches(x, y, z)) continue;
+            masks[name][index] = 1;
+            regionSums[name].add(point);
+            regionCounts[name] += 1;
+          }
+        }
+
+        const colorAttribute = new THREE.BufferAttribute(colors, 3);
+        colorAttribute.setUsage(THREE.DynamicDrawUsage);
+        mesh.geometry.setAttribute("color", colorAttribute);
+        pointSets.push({ mesh, masks, attribute: colorAttribute });
+      });
+
+      if (geometryError || pointSets.length !== meshes.length) {
+        setError("The brain model geometry is incomplete and could not be displayed.");
+        return;
+      }
+
       const pointMaterial = new THREE.PointsMaterial({
-        color: 0xc77668,
+        color: 0xffffff,
         size: 1.5,
         sizeAttenuation: true,
         transparent: true,
         opacity: 0.88,
+        vertexColors: true,
         depthWrite: false
       });
-      meshes.forEach((mesh) => {
+      pointSets.forEach(({ mesh, masks, attribute }) => {
         const points = new THREE.Points(mesh.geometry, pointMaterial.clone());
         points.position.copy(mesh.position);
         points.quaternion.copy(mesh.quaternion);
         points.scale.copy(mesh.scale);
         mesh.parent.add(points);
         mesh.visible = false;
+        regionPointSets.push({ masks, attribute });
+      });
+
+      Object.keys(regionDefinitions).forEach((name) => {
+        if (regionCounts[name]) {
+          regionCenters[name] = regionSums[name].divideScalar(regionCounts[name]);
+        }
       });
 
       brain.position.sub(center);
@@ -163,6 +378,16 @@ function initializeBrainViewer() {
       resetButton.disabled = false;
       stage.classList.add("is-ready");
       status.textContent = "3D brain model ready.";
+      brainReady = true;
+      if (selectedRegion) {
+        updateRegionHighlight(null, selectedRegion);
+        if (focusRegion(selectedRegion)) {
+          regionStatus.textContent = `FOCUS · ${regionDefinitions[selectedRegion].label}`;
+          selectionStatus.textContent = `${regionDefinitions[selectedRegion].title} selected. The model is focused on it.`;
+        }
+      } else {
+        regionStatus.textContent = "SELECT AN AREA IN THE TEXT";
+      }
       renderer.setAnimationLoop(() => {
         controls.update();
         renderer.render(scene, camera);
@@ -179,6 +404,11 @@ function initializeBrainViewer() {
   );
 
   resetButton.addEventListener("click", () => {
+    if (window.gsap) {
+      gsap.killTweensOf(camera.position);
+      gsap.killTweensOf(controls.target);
+    }
+    selectRegion(null);
     controls.reset();
     controls.autoRotate = !reducedMotion;
   });
