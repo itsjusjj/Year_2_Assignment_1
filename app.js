@@ -1,29 +1,26 @@
 const organInfo = {
   heart: {
-    number: "01",
     title: "Your heart",
     system: "THE CIRCULATORY SYSTEM",
-    kicker: "01 — KEEPING TIME",
+    kicker: "KEEPING TIME",
     symbol: "♡",
     description: "About the size of your fist, your heart moves blood around your body. That blood carries oxygen and nutrients where they’re needed.",
     tip: "Find movement you enjoy. A walk, a dance break, or a bike ride all count.",
     fact: "Your heart beats around 100,000 times a day on average."
   },
   lungs: {
-    number: "02",
     title: "Your lungs",
     system: "THE RESPIRATORY SYSTEM",
-    kicker: "02 — BREATHING IN",
+    kicker: "BREATHING IN",
     symbol: "≈",
     description: "Your lungs bring oxygen into your body when you breathe in, and help you breathe out carbon dioxide your body doesn’t need.",
     tip: "Step outside for a little fresh air when you can, and avoid smoking or vaping.",
     fact: "Your lungs work with your breathing muscles, including the diaphragm."
   },
   brain: {
-    number: "03",
     title: "Your brain",
     system: "THE NERVOUS SYSTEM",
-    kicker: "03 — MAKING CONNECTIONS",
+    kicker: "MAKING CONNECTIONS",
     symbol: "✳",
     description: "Your brain helps you think, learn, feel, remember, and coordinate movement. It communicates with the rest of your body through the nervous system.",
     tip: "Give yourself time to rest, connect with people, and ask for support when you need it.",
@@ -40,7 +37,6 @@ function initializeSectionAnimations() {
   const revealGroups = [
     { trigger: ".section-heading", targets: ".section-heading > *" },
     { trigger: ".explorer", targets: ".explorer-sidebar, .organ-card" },
-    { trigger: ".everyday-inner", targets: ".everyday-heading, .habit-list" },
     { trigger: ".goal-content", targets: ".goal-content > *" }
   ];
 
@@ -486,25 +482,6 @@ function selectOrgan(name) {
 }
 
 organTabs.forEach((tab) => tab.addEventListener("click", () => selectOrgan(tab.dataset.organ)));
-
-const habitMessages = {
-  move: "Nice choice. Find a moment for movement that feels comfortable for you.",
-  rest: "A good reminder. Give yourself permission to pause and recharge.",
-  connect: "That matters. A quick message or a proper catch-up can both count.",
-  help: "Reaching out is a strong step. A trusted person or health professional can listen."
-};
-
-document.querySelectorAll(".habit-item").forEach((item) => {
-  item.addEventListener("click", () => {
-    document.querySelectorAll(".habit-item").forEach((habit) => {
-      const selected = habit === item;
-      habit.classList.toggle("is-selected", selected);
-      habit.setAttribute("aria-pressed", String(selected));
-      habit.querySelector(".habit-check").textContent = selected ? "✓" : "+";
-    });
-    document.querySelector("#habit-feedback").textContent = habitMessages[item.dataset.habit];
-  });
-});
 
 if (!reducedMotion) {
   if (window.anime) {

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <meta name="description" content="Simple everyday ideas to support your health and well-being, one small step at a time.">
+    <title>Everyday care — Health Matters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="everyday-page">
+    <header class="site-header">
+      <a class="wordmark" href="index.html#top" aria-label="Health Matters home">
+        <span class="wordmark-icon" aria-hidden="true">+</span>
+        <span>Health Matters<span class="wordmark-period"></span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#body-map">Explore your body</a>
+        <a href="everyday.html" aria-current="page">Everyday care</a>
+        <a href="registrations.html">GP list trends</a>
+        <a class="nav-goal" href="index.html#goal-3">The bigger picture <span aria-hidden="true">↗</span></a>
+      </nav>
+      <a class="header-cta" href="index.html#body-map">Explore the brain <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="everyday-section everyday-page-section" id="everyday">
+        <div class="everyday-inner section-wrap">
+          <div class="everyday-heading">
+            <p class="eyebrow">Tiny steps, real care</p>
+            <h1>Good health lives<br>in the <em>everyday.</em></h1>
+            <p>There’s no perfect routine. Start with one small thing that feels possible for you today.</p>
+            <span class="everyday-scribble" aria-hidden="true">↘</span>
+          </div>
+          <div class="habit-list" aria-label="Choose an everyday care idea">
+            <button class="habit-item" type="button" data-habit="move" aria-pressed="false">
+              <span class="habit-icon icon-move" aria-hidden="true">↗</span>
+              <span class="habit-content"><span class="habit-title">Move in a way that feels good</span><span class="habit-detail">Stretch, stroll, dance—make it yours.</span></span>
+              <span class="habit-check" aria-hidden="true">+</span>
+            </button>
+            <button class="habit-item" type="button" data-habit="rest" aria-pressed="false">
+              <span class="habit-icon icon-rest" aria-hidden="true">☾</span>
+              <span class="habit-content"><span class="habit-title">Make room for rest</span><span class="habit-detail">A pause is productive, too.</span></span>
+              <span class="habit-check" aria-hidden="true">+</span>
+            </button>
+            <button class="habit-item" type="button" data-habit="connect" aria-pressed="false">
+              <span class="habit-icon icon-connect" aria-hidden="true">◎</span>
+              <span class="habit-content"><span class="habit-title">Check in with someone</span><span class="habit-detail">Connection can be a kind of care.</span></span>
+              <span class="habit-check" aria-hidden="true">+</span>
+            </button>
+            <button class="habit-item" type="button" data-habit="help" aria-pressed="false">
+              <span class="habit-icon icon-help" aria-hidden="true">✳</span>
+              <span class="habit-content"><span class="habit-title">Ask for help when you need it</span><span class="habit-detail">A trusted person or health professional can help.</span></span>
+              <span class="habit-check" aria-hidden="true">+</span>
+            </button>
+            <div class="habit-feedback" id="habit-feedback" aria-live="polite">Pick one to make it your small step for today.</div>
+          </div>
+        </div>
+        <p class="section-side-note" aria-hidden="true">NO PERFECT ROUTINE REQUIRED</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="index.html#top"><span class="wordmark-icon" aria-hidden="true">+</span><span>Health Matters<span class="wordmark-period"></span></span></a>
+      <p>Curiosity is a good place to start.</p>
+      <a class="footer-note" href="index.html#goal-3">THE BIGGER PICTURE ↗</a>
+      <p class="disclaimer">This guide is for general information only and isn’t a substitute for professional medical advice. If you have health concerns, contact a qualified healthcare professional.</p>
+    </footer>
+    <script src="everyday.js" defer></script>
+  </body>
+</html>

@@ -86,7 +86,6 @@ h1, h2, h3, p { margin-top: 0; }
 .section-wrap { max-width: 1140px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
 .explore-section { padding-top: 125px; padding-bottom: 130px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 53px; }
-.section-index { color: var(--orange); }
 .section-heading .eyebrow, .everyday-heading .eyebrow { margin-bottom: 20px; }
 h2 { margin: 0; font: 600 clamp(40px,5.3vw,66px)/1.04 var(--font-display); letter-spacing: -.07em; }
 h2 em { color: var(--green); }
@@ -96,7 +95,6 @@ h2 em { color: var(--green); }
 .mini-label { color: #737d72; font: 9px var(--font-mono); letter-spacing: .08em; }
 .explorer-sidebar > .mini-label { margin: 0 0 18px; }
 .organ-tab { display: flex; align-items: center; gap: 13px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; }
-.tab-number { color: #9da095; font: 9px var(--font-mono); }
 .tab-name { flex: 1; font: 600 15px var(--font-display); }
 .tab-arrow { color: var(--orange); opacity: 0; transition: opacity .2s, transform .2s; }
 .organ-tab:hover .tab-arrow, .organ-tab.is-active .tab-arrow { opacity: 1; }
@@ -131,9 +129,10 @@ h2 em { color: var(--green); }
 .fact-line { margin: auto 0 0; padding-top: 14px; color: #7a8378; font: 9px var(--font-mono); }
 
 .everyday-section { position: relative; padding: 111px 0 117px; overflow: hidden; background: var(--paper-deep); }
+.everyday-page-section { min-height: calc(100vh - 186px); display: flex; flex-direction: column; justify-content: center; padding-top: 85px; padding-bottom: 90px; }
 .everyday-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 9%; }
 .everyday-heading { position: relative; padding-top: 10px; }
-.everyday-heading h2 { font-size: clamp(39px,4.7vw,59px); }
+.everyday-heading h1 { margin: 0; font: 600 clamp(39px,4.7vw,59px)/1.04 var(--font-display); letter-spacing: -.07em; }
 .everyday-heading > p:not(.eyebrow) { max-width: 320px; margin: 24px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .everyday-scribble { display: block; margin-top: 37px; color: var(--orange); font-size: 38px; transform: rotate(12deg); }
 .habit-list { padding-top: 5px; }
@@ -300,8 +299,9 @@ h2 em { color: var(--green); }
   .organ-copy h3 { margin-top: 27px; font-size: 34px; }
   .fact-line { margin-top: 16px; }
   .everyday-section { padding: 78px 0 74px; }
+  .everyday-page-section { min-height: 0; }
   .everyday-inner { display: block; }
-  .everyday-heading h2 { font-size: 48px; }
+  .everyday-heading h1 { font-size: 48px; }
   .everyday-heading > p:not(.eyebrow) { max-width: 350px; }
   .everyday-scribble { display: none; }
   .habit-list { margin-top: 37px; }
