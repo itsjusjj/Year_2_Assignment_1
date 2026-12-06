@@ -31,7 +31,6 @@ button { cursor: pointer; }
 .main-nav { display: flex; align-items: center; gap: clamp(24px, 4vw, 58px); margin-left: 60px; font-size: 12px; font-weight: 600; }
 .main-nav a, .header-cta, .goal-link { transition: color .2s ease; }
 .main-nav a:hover, .goal-link:hover { color: var(--orange); }
-.nav-goal span { color: var(--orange); }
 .header-cta { font-size: 11px; font-weight: 700; border: 1px solid var(--ink); padding: 12px 15px; border-radius: 30px; }
 .header-cta:hover { color: var(--paper); background: var(--ink); }
 .header-cta span { padding-left: 9px; }
@@ -151,9 +150,7 @@ h2 em { color: var(--green); }
 
 .goal-section { padding: 33px 7.3% 29px; color: var(--paper); background: var(--green-dark); }
 .goal-topline, .goal-bottom { display: flex; justify-content: space-between; color: rgba(245,243,237,.56); font: 8px var(--font-mono); letter-spacing: .07em; }
-.goal-content { max-width: 1120px; margin: 43px auto 57px; display: grid; grid-template-columns: .7fr 1.45fr .8fr; align-items: center; gap: 5%; }
-.goal-number { align-self: start; color: var(--lime); font: 500 clamp(94px,14vw,176px)/.9 var(--font-display); letter-spacing: -.1em; }
-.goal-number span { color: var(--orange); }
+.goal-content { max-width: 1120px; margin: 43px auto 57px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5%; }
 .goal-copy .eyebrow { color: var(--lime); margin-bottom: 21px; }
 .goal-dot { background: var(--orange); }
 .goal-copy h2 { font-size: clamp(37px,4.7vw,57px); }
@@ -163,7 +160,7 @@ h2 em { color: var(--green); }
 .goal-link-secondary { margin-left: 14px; }
 .goal-link-trend { display: block; width: max-content; margin-top: 15px; }
 .goal-link span { padding-left: 9px; color: var(--orange); }
-.goal-aside { align-self: end; padding: 0 0 5px 23px; border-left: 1px solid rgba(245,243,237,.3); }
+.goal-aside { position: relative; left: -220px; align-self: center; justify-self: center; max-width: 300px; text-align: center; }
 .goal-aside-mark { color: var(--orange); font-size: 22px; }
 .goal-aside p { margin: 14px 0 20px; font: 500 17px/1.5 var(--font-display); }
 .goal-aside-caption { color: rgba(245,243,237,.48); font: 8px var(--font-mono); }
@@ -237,6 +234,9 @@ h2 em { color: var(--green); }
 @media (min-width: 1400px) {
   .hero { padding-left: max(12.2%, calc((100% - 1100px)/2)); padding-right: max(10.1%, calc((100% - 1200px)/2)); }
 }
+@media (max-width: 1100px) {
+  .goal-aside { left: -80px; }
+}
 @media (max-width: 900px) {
   .site-header { padding: 0 4%; }
   .main-nav { gap: 20px; margin-left: 0; }
@@ -248,7 +248,7 @@ h2 em { color: var(--green); }
   .organ-card { grid-template-columns: .82fr 1.18fr; }
   .organ-card-art { min-height: 380px; }
   .goal-content { grid-template-columns: .55fr 1.45fr; gap: 3%; }
-  .goal-aside { grid-column: 2; margin-top: 28px; max-width: 360px; }
+  .goal-aside { grid-column: 2; left: 0; margin-top: 28px; max-width: 360px; }
   .registration-hero { padding: 64px 7%; gap: 32px; }
   .registration-latest { padding: 28px; }
   .registration-latest > strong { font-size: clamp(32px,5vw,47px); }
@@ -313,11 +313,10 @@ h2 em { color: var(--green); }
   .goal-topline, .goal-bottom { font-size: 7px; }
   .goal-topline span:last-child { text-align: right; }
   .goal-content { display: block; margin: 39px auto 43px; }
-  .goal-number { margin-bottom: 28px; font-size: 104px; }
   .goal-copy h2 { font-size: 46px; }
   .goal-copy > p:not(.eyebrow) { font-size: 12px; }
   .goal-link-secondary { display: block; width: max-content; margin: 12px 0 0; }
-  .goal-aside { margin-top: 34px; }
+  .goal-aside { left: 0; margin-top: 34px; }
   .goal-bottom { gap: 20px; line-height: 1.5; }
   .goal-bottom span:last-child { text-align: right; }
   .site-footer { padding: 22px 24px; grid-template-columns: 1fr auto; row-gap: 8px; }
