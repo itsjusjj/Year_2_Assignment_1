@@ -180,10 +180,12 @@ body.is-heartbeat-shaking { animation: heartbeat-screen-shake 480ms var(--motion
 .section-side-note { position: absolute; right: 3%; top: 49%; writing-mode: vertical-rl; color: #8b8e82; font: 8px var(--font-mono); letter-spacing: .06em; }
 
 .health-dimensions-section { padding: 100px 5% 110px; background: var(--paper); }
-.health-dimensions-heading { max-width: 1120px; margin: 0 auto 43px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 5%; }
+.health-dimensions-heading { max-width: 1120px; margin: 0 auto 43px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; gap: 5%; }
 .health-dimensions-heading .eyebrow { margin-bottom: 20px; }
 .health-dimensions-heading h2 { font-size: clamp(40px,5vw,62px); }
-.health-dimensions-heading > p { max-width: 390px; margin: 0 0 7px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.health-dimensions-copy { max-width: 390px; margin: 0 0 7px; }
+.health-dimensions-copy p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.health-dimensions-copy p + p { margin-top: 4px; }
 .dimensions-explorer { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 5%; }
 .radar-panel { width: 100%; max-width: 650px; margin: 0 auto; }
 .radar-chart { display: block; width: 100%; height: auto; overflow: visible; }
@@ -313,7 +315,7 @@ body.is-heartbeat-shaking { animation: heartbeat-screen-shake 480ms var(--motion
   .organ-card { grid-template-columns: .82fr 1.18fr; }
   .organ-card-art { min-height: 380px; }
   .health-dimensions-heading { display: block; margin-bottom: 30px; }
-  .health-dimensions-heading > p { max-width: 480px; margin-top: 20px; }
+  .health-dimensions-copy { max-width: 480px; margin: 20px 0 0; }
   .dimensions-explorer { grid-template-columns: 1fr; gap: 20px; }
   .radar-panel { max-width: 570px; }
   .dimension-panel { width: 100%; max-width: 570px; margin: 0 auto; }
