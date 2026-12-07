@@ -11,8 +11,11 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
   </head>
-  <body>
-    <header class="site-header">
+  <body class="is-entry-locked">
+    <button class="entry-cover" id="entry-cover" type="button" aria-disabled="true">
+      <span class="entry-hint" id="entry-hint" aria-live="polite">PRELOADING 3D BRAIN…</span>
+    </button>
+    <header class="site-header" inert>
       <a class="wordmark" href="#top" aria-label="Health Matters home">
         <span class="wordmark-icon" aria-hidden="true">+</span>
         <span>Health Matters<span class="wordmark-period"></span></span>
@@ -25,7 +28,7 @@
       <a class="header-cta" href="#body-map">Start exploring <span aria-hidden="true">↘</span></a>
     </header>
 
-    <main id="top">
+    <main id="top" inert>
       <section class="hero">
         <div class="hero-copy">
 
@@ -112,7 +115,7 @@
             <div class="organ-copy">
               <div class="organ-copy-top"><span class="mini-label" id="organ-kicker">KEEPING TIME</span><span class="status-chip"><span></span> ON THE JOB</span></div>
               <h3 id="organ-title">Your heart</h3>
-              <p class="organ-description" id="organ-description">About the size of your fist, your heart moves blood around your body. That blood carries oxygen and nutrients where they’re needed.</p>
+              <p class="organ-description" id="organ-description">The heart is a fist-sized organ that pumps blood throughout your body. It’s your circulatory system’s main organ. Muscle and tissue make up this powerhouse organ.</p>
               <div class="care-tip"><span class="tip-icon" aria-hidden="true">↗</span><div><span class="mini-label">A KIND THING TO TRY</span><p id="organ-tip">Find movement you enjoy. A walk, a dance break, or a bike ride all count.</p></div></div>
               <p class="fact-line" id="organ-fact">Your heart beats around 100,000 times a day on average.</p>
             </div>
@@ -354,7 +357,7 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" inert>
       <a class="wordmark footer-wordmark" href="#top"><span class="wordmark-icon" aria-hidden="true">+</span><span>Health Matters<span class="wordmark-period"></span></span></a>
       <p>Curiosity is a good place to start.</p>
       <span class="footer-note">MADE FOR EVERY BODY&nbsp; ✳</span>
@@ -364,6 +367,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
     <script src="page-flow.js" defer></script>
+    <script src="entry.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js" defer></script>
