@@ -143,21 +143,21 @@ function initializeRegistrationAnimations() {
       .add({
         targets: line,
         strokeDashoffset: [lineLength, 0],
-        duration: 1400,
+        duration: 1550,
         easing: "easeInOutSine"
       })
       .add({
         targets: area,
         opacity: [0, 1],
-        duration: 650,
-        easing: "easeOutQuad"
+        duration: 700,
+        easing: "easeOutCubic"
       }, "-=650")
       .add({
         targets: pointElements,
         opacity: [0, 1],
-        duration: 350,
-        delay: anime.stagger(65),
-        easing: "easeOutQuad"
+        duration: 450,
+        delay: anime.stagger(50),
+        easing: "easeOutCubic"
       }, "-=500");
   });
 

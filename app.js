@@ -32,7 +32,8 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 const organTabs = [...document.querySelectorAll(".organ-tab")];
 
 function initializeSectionAnimations() {
-  if (!window.anime) return;
+  const flow = window.HealthMattersFlow;
+  if (!flow) return;
 
   const revealGroups = [
     { trigger: ".section-heading", targets: ".section-heading > *" },
@@ -44,28 +45,7 @@ function initializeSectionAnimations() {
     const triggerElement = document.querySelector(trigger);
     const animatedElements = document.querySelectorAll(targets);
     if (!triggerElement || animatedElements.length === 0) return;
-
-    const reveal = () => anime({
-      targets: animatedElements,
-      opacity: [0.55, 1],
-      translateY: [20, 0],
-      duration: 650,
-      delay: anime.stagger(100),
-      easing: "easeOutQuad"
-    });
-
-    if (!("IntersectionObserver" in window)) {
-      reveal();
-      return;
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      reveal();
-    }, { threshold: 0.15 });
-
-    observer.observe(triggerElement);
+    flow.revealWhenVisible(triggerElement, animatedElements);
   });
 }
 
@@ -156,16 +136,16 @@ function initializeBrainViewer() {
         x: destination.x,
         y: destination.y,
         z: destination.z,
-        duration: 0.9,
-        ease: "power2.inOut",
+        duration: 1.05,
+        ease: "power3.inOut",
         onUpdate: () => controls.update()
       });
       gsap.to(controls.target, {
         x: center.x,
         y: center.y,
         z: center.z,
-        duration: 0.9,
-        ease: "power2.inOut",
+        duration: 1.05,
+        ease: "power3.inOut",
         onUpdate: () => controls.update()
       });
     } else {
@@ -471,12 +451,13 @@ function selectOrgan(name) {
   document.querySelector("#organ-art").dataset.organ = name;
 
   if (!reducedMotion && window.anime) {
+    anime.remove("#organ-symbol");
     anime({
       targets: "#organ-symbol",
-      scale: [0.86, 1],
-      opacity: [0.6, 1],
-      duration: 450,
-      easing: "easeOutElastic(1, .7)"
+      scale: [0.92, 1],
+      opacity: [0.75, 1],
+      duration: 560,
+      easing: "easeOutCubic"
     });
   }
 }
@@ -496,7 +477,7 @@ if (!reducedMotion) {
   }
 
   if (window.gsap) {
-    gsap.from(".hero-copy > *", { y: 22, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power2.out" });
-    gsap.from(".brain-viewer", { y: 24, opacity: 0, duration: 1, delay: 0.2, ease: "power2.out" });
+    gsap.from(".hero-copy > *", { y: 18, opacity: 0, duration: 0.9, stagger: 0.1, ease: "power3.out" });
+    gsap.from(".brain-viewer", { y: 18, opacity: 0, duration: 1.1, delay: 0.15, ease: "power3.out" });
   }
 }

@@ -25,11 +25,11 @@
 
     whenVisible(element, () => window.anime({
       targets: animatedElements,
-      opacity: [0.6, 1],
-      translateY: [12, 0],
-      duration: options.duration || 550,
-      delay: window.anime.stagger(options.stagger || 80),
-      easing: "easeOutQuad"
+      opacity: [options.startOpacity || 0.65, 1],
+      translateY: [options.distance || 16, 0],
+      duration: options.duration || 720,
+      delay: window.anime.stagger(options.stagger || 90),
+      easing: options.easing || "easeOutCubic"
     }));
   }
 

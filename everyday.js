@@ -199,16 +199,16 @@ function initializeEverydayAnimations() {
       .add({
         targets: gridLevels,
         opacity: [0, 1],
-        duration: 450,
-        delay: anime.stagger(80),
-        easing: "easeOutQuad"
+        duration: 560,
+        delay: anime.stagger(65),
+        easing: "easeOutCubic"
       })
       .add({
         targets: radarProfile,
         opacity: [0, 1],
-        scale: [0.85, 1],
-        duration: 650,
-        easing: "easeOutQuad"
+        scale: [0.94, 1],
+        duration: 700,
+        easing: "easeOutCubic"
       }, "-=300");
   });
 }
