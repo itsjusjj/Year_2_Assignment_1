@@ -124,21 +124,6 @@ longTermChangeElement.replaceChildren(
 );
 pointElements.at(-1).dispatchEvent(new Event("mouseenter"));
 
-function animateWhenVisible(element, animation) {
-  if (!("IntersectionObserver" in window)) {
-    animation();
-    return;
-  }
-
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    observer.disconnect();
-    animation();
-  }, { threshold: 0.15 });
-
-  observer.observe(element);
-}
-
 function initializeRegistrationAnimations() {
   if (!window.anime || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -153,7 +138,7 @@ function initializeRegistrationAnimations() {
     point.style.opacity = "0";
   });
 
-  animateWhenVisible(chartCard, () => {
+  window.HealthMattersFlow.whenVisible(chartCard, () => {
     anime.timeline()
       .add({
         targets: line,
@@ -176,18 +161,6 @@ function initializeRegistrationAnimations() {
       }, "-=500");
   });
 
-  const nextStep = document.querySelector(".registration-next-step");
-  const nextStepContent = nextStep.querySelectorAll(".eyebrow, h2, .registration-next-step-copy > p, .registration-next-step-actions a");
-  animateWhenVisible(nextStep, () => {
-    anime({
-      targets: nextStepContent,
-      opacity: [0.6, 1],
-      translateY: [12, 0],
-      duration: 550,
-      delay: anime.stagger(80),
-      easing: "easeOutQuad"
-    });
-  });
 }
 
 initializeRegistrationAnimations();

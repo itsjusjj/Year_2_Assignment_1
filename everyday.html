@@ -26,15 +26,15 @@
     </header>
 
     <main id="top">
-      <section class="everyday-section everyday-page-section" id="everyday">
+      <section class="everyday-section everyday-page-section" id="everyday" data-flow-reveal>
         <div class="everyday-inner section-wrap">
-          <div class="everyday-heading">
+          <div class="everyday-heading" data-flow-item>
             <p class="eyebrow">Tiny steps, real care</p>
             <h1>Good health lives<br>in the <em>everyday.</em></h1>
             <p>There’s no perfect routine. Start with one small thing that feels possible for you today.</p>
             <span class="everyday-scribble" aria-hidden="true">↘</span>
           </div>
-          <div class="habit-list" aria-label="Choose an everyday care idea">
+          <div class="habit-list" aria-label="Choose an everyday care idea" data-flow-item>
             <button class="habit-item" type="button" data-habit="move" aria-pressed="false">
               <span class="habit-icon icon-move" aria-hidden="true">↗</span>
               <span class="habit-content"><span class="habit-title">Move in a way that feels good</span><span class="habit-detail">Stretch, stroll, dance—make it yours.</span></span>
@@ -61,26 +61,28 @@
         <p class="section-side-note" aria-hidden="true">NO PERFECT ROUTINE REQUIRED</p>
       </section>
 
-      <section class="health-dimensions-section" aria-labelledby="health-dimensions-title">
-        <div class="health-dimensions-heading">
+      <section class="health-dimensions-section" aria-labelledby="health-dimensions-title" data-flow-reveal>
+        <div class="health-dimensions-heading" data-flow-item>
           <div>
             <p class="eyebrow"><span class="eyebrow-dot"></span> A whole-person view</p>
             <h2 id="health-dimensions-title">Health has many<br><em>dimensions.</em></h2>
           </div>
-          <p>Explore five areas that can shape everyday well-being. Select a chart label or a category to learn more.</p>
+          <p>Choose a level along each axis based on how supported you feel. All axes start at level 3 as a neutral point.</p>
         </div>
 
         <div class="dimensions-explorer">
-          <div class="radar-panel">
+          <div class="radar-panel" data-flow-item>
             <svg class="radar-chart" viewBox="0 0 700 500" role="group" aria-labelledby="radar-title radar-description">
               <title id="radar-title">Interactive radar chart of health dimensions</title>
-              <desc id="radar-description">A five-axis chart for physical activity, sleep, nutrition, mental well-being, and hydration. It illustrates categories only and does not display personal scores.</desc>
+              <desc id="radar-description">A five-axis self-reflection chart for physical activity, sleep, nutrition, mental well-being, and hydration. Choose a level from 1 to 5 on each axis.</desc>
               <g class="radar-grid" aria-hidden="true">
-                <polygon points="350,242 386,268 372,316 328,316 314,268"></polygon>
-                <polygon points="350,203 423,254 409,328 291,328 277,254"></polygon>
-                <polygon points="350,164 460,256 418,348 282,348 240,256"></polygon>
+                <polygon points="350,249 379,270 368,305 332,305 321,270"></polygon>
+                <polygon points="350,218 409,261 386,330 314,330 291,261"></polygon>
+                <polygon points="350,187 438,251 405,355 295,355 262,251"></polygon>
+                <polygon points="350,156 468,242 423,380 277,380 232,242"></polygon>
                 <polygon points="350,125 497,232 441,405 259,405 203,232"></polygon>
               </g>
+              <polygon class="radar-profile" id="radar-profile" points="350,187 438,251 405,355 295,355 262,251" aria-hidden="true"></polygon>
               <g class="radar-axes" aria-hidden="true">
                 <line class="radar-axis is-active" data-axis="activity" x1="350" y1="280" x2="350" y2="125"></line>
                 <line class="radar-axis" data-axis="sleep" x1="350" y1="280" x2="497" y2="232"></line>
@@ -88,36 +90,34 @@
                 <line class="radar-axis" data-axis="mental" x1="350" y1="280" x2="259" y2="405"></line>
                 <line class="radar-axis" data-axis="hydration" x1="350" y1="280" x2="203" y2="232"></line>
               </g>
+              <g class="radar-level-labels" aria-hidden="true">
+                <text x="337" y="253">1</text>
+                <text x="337" y="222">2</text>
+                <text x="337" y="191">3</text>
+                <text x="337" y="160">4</text>
+                <text x="337" y="129">5</text>
+              </g>
+              <g id="radar-tier-controls"></g>
               <circle class="radar-center" cx="350" cy="280" r="4" aria-hidden="true"></circle>
               <g class="radar-category is-active" data-dimension="activity" role="button" tabindex="0" aria-pressed="true" aria-label="Physical activity">
-                <circle class="radar-hit-area" cx="350" cy="125" r="25"></circle>
-                <circle class="radar-node" cx="350" cy="125" r="8"></circle>
                 <text class="radar-label" x="350" y="70" text-anchor="middle">Physical activity</text>
               </g>
               <g class="radar-category" data-dimension="sleep" role="button" tabindex="0" aria-pressed="false" aria-label="Sleep">
-                <circle class="radar-hit-area" cx="497" cy="232" r="25"></circle>
-                <circle class="radar-node" cx="497" cy="232" r="8"></circle>
                 <text class="radar-label" x="552" y="238" text-anchor="start">Sleep</text>
               </g>
               <g class="radar-category" data-dimension="nutrition" role="button" tabindex="0" aria-pressed="false" aria-label="Nutrition">
-                <circle class="radar-hit-area" cx="441" cy="405" r="25"></circle>
-                <circle class="radar-node" cx="441" cy="405" r="8"></circle>
                 <text class="radar-label" x="466" y="460" text-anchor="middle">Nutrition</text>
               </g>
               <g class="radar-category" data-dimension="mental" role="button" tabindex="0" aria-pressed="false" aria-label="Mental well-being">
-                <circle class="radar-hit-area" cx="259" cy="405" r="25"></circle>
-                <circle class="radar-node" cx="259" cy="405" r="8"></circle>
                 <text class="radar-label" x="234" y="460" text-anchor="middle">Mental well-being</text>
               </g>
               <g class="radar-category" data-dimension="hydration" role="button" tabindex="0" aria-pressed="false" aria-label="Hydration">
-                <circle class="radar-hit-area" cx="203" cy="232" r="25"></circle>
-                <circle class="radar-node" cx="203" cy="232" r="8"></circle>
                 <text class="radar-label" x="148" y="238" text-anchor="end">Hydration</text>
               </g>
             </svg>
           </div>
 
-          <div class="dimension-panel">
+          <div class="dimension-panel" data-flow-item>
             <p class="mini-label">EXPLORE A DIMENSION</p>
             <div class="dimension-buttons" role="group" aria-label="Health dimensions">
               <button class="dimension-button is-active" type="button" data-dimension="activity" aria-pressed="true">Physical activity</button>
@@ -127,10 +127,10 @@
               <button class="dimension-button" type="button" data-dimension="hydration" aria-pressed="false">Hydration</button>
             </div>
             <div class="dimension-detail" aria-live="polite">
-              <h3 id="dimension-title">Physical activity</h3>
-              <p id="dimension-description">Movement that suits your body, interests, and circumstances—from a walk to a sport.</p>
+              <h3 id="dimension-title">Physical activity · Level 3 — Mixed</h3>
+              <p id="dimension-description">Your activity is mixed. Regular movement you enjoy can support heart and lung fitness, muscles, bones, mood, and sleep.</p>
             </div>
-            <p class="dimension-note">The chart names areas to explore; it doesn’t measure your health or rank one dimension above another.</p>
+            <p class="dimension-note">This is a personal reflection, not a medical measurement or diagnosis. Needs vary, and level 5 is simply the highest self-rating.</p>
           </div>
         </div>
       </section>
@@ -142,6 +142,8 @@
       <a class="footer-note" href="index.html#goal-3">THE BIGGER PICTURE ↗</a>
       <p class="disclaimer">This guide is for general information only and isn’t a substitute for professional medical advice. If you have health concerns, contact a qualified healthcare professional.</p>
     </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+    <script src="page-flow.js" defer></script>
     <script src="everyday.js" defer></script>
   </body>
 </html>
