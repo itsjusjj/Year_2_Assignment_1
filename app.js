@@ -227,10 +227,9 @@ function initializeBrainViewer() {
     controls.autoRotate = false;
     autoRotateBeforePause = false;
     const direction = new THREE.Vector3(...definition.direction).normalize();
-    const destination = center.clone().addScaledVector(direction, modelSize * 1.55);
+    const destination = direction.multiplyScalar(modelSize * 1.55);
     if (!reducedMotion && window.gsap) {
       gsap.killTweensOf(camera.position);
-      gsap.killTweensOf(controls.target);
       gsap.to(camera.position, {
         x: destination.x,
         y: destination.y,
@@ -239,17 +238,8 @@ function initializeBrainViewer() {
         ease: "power3.inOut",
         onUpdate: () => controls.update()
       });
-      gsap.to(controls.target, {
-        x: center.x,
-        y: center.y,
-        z: center.z,
-        duration: 1.05,
-        ease: "power3.inOut",
-        onUpdate: () => controls.update()
-      });
     } else {
       camera.position.copy(destination);
-      controls.target.copy(center);
       controls.update();
     }
     return true;
