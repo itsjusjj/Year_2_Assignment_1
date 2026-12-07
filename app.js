@@ -3,7 +3,7 @@ const organInfo = {
     title: "Your heart",
     system: "THE CIRCULATORY SYSTEM",
     kicker: "KEEPING TIME",
-    symbol: "♡",
+    symbol: "♥",
     description: "About the size of your fist, your heart moves blood around your body. That blood carries oxygen and nutrients where they’re needed.",
     tip: "Find movement you enjoy. A walk, a dance break, or a bike ride all count.",
     fact: "Your heart beats around 100,000 times a day on average."
@@ -30,6 +30,8 @@ const organInfo = {
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const organTabs = [...document.querySelectorAll(".organ-tab")];
+const heartButton = document.querySelector("#organ-symbol");
+const heartbeatStatus = document.querySelector("#heartbeat-status");
 
 function initializeSectionAnimations() {
   const flow = window.HealthMattersFlow;
@@ -54,6 +56,8 @@ function initializeBrainViewer() {
   const status = document.querySelector("#brain-status-text");
   const regionStatus = document.querySelector("#brain-region-status");
   const selectionStatus = document.querySelector("#brain-selection-status");
+  const brainCanvas = stage.querySelector("#brain-canvas");
+  const modelToggle = document.querySelector("#brain-model-toggle");
   const resetButton = document.querySelector("#brain-reset");
   const regionButtons = [...document.querySelectorAll(".brain-term")];
   const regionDefinitions = {
@@ -88,6 +92,23 @@ function initializeBrainViewer() {
   let brainReady = false;
   let viewerError = false;
   let modelSize = 0;
+  let modelHidden = false;
+  let autoRotateBeforePause = !reducedMotion;
+  const orbit = stage.querySelector(".viewer-orbit.orbit-two");
+
+  const setOrbitAnimation = (enabled) => {
+    if (!window.anime) return;
+    anime.remove(orbit);
+    if (!enabled || reducedMotion) return;
+    anime({
+      targets: orbit,
+      rotate: "1turn",
+      duration: 50000,
+      loop: true,
+      easing: "linear"
+    });
+  };
+  setOrbitAnimation(true);
 
   const updateRegionHighlight = (previousName, name) => {
     regionPointSets.forEach(({ attribute, masks }) => {
@@ -127,6 +148,7 @@ function initializeBrainViewer() {
     }
 
     controls.autoRotate = false;
+    autoRotateBeforePause = false;
     const direction = new THREE.Vector3(...definition.direction).normalize();
     const destination = center.clone().addScaledVector(direction, modelSize * 1.55);
     if (!reducedMotion && window.gsap) {
@@ -219,7 +241,7 @@ function initializeBrainViewer() {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
-      canvas: document.querySelector("#brain-canvas"),
+      canvas: brainCanvas,
       alpha: true,
       antialias: true,
       powerPreference: "high-performance"
@@ -252,7 +274,12 @@ function initializeBrainViewer() {
   controls.autoRotateSpeed = 0.7;
   controls.addEventListener("start", () => {
     controls.autoRotate = false;
+    autoRotateBeforePause = false;
   });
+  const renderModel = () => {
+    controls.update();
+    renderer.render(scene, camera);
+  };
 
   const resizeViewer = () => {
     const { width, height } = stage.getBoundingClientRect();
@@ -391,6 +418,7 @@ function initializeBrainViewer() {
       controls.saveState();
 
       resetButton.disabled = false;
+      modelToggle.disabled = false;
       stage.classList.add("is-ready");
       status.textContent = "3D brain model ready.";
       brainReady = true;
@@ -403,10 +431,7 @@ function initializeBrainViewer() {
       } else {
         regionStatus.textContent = "SELECT AN AREA IN THE TEXT";
       }
-      renderer.setAnimationLoop(() => {
-        controls.update();
-        renderer.render(scene, camera);
-      });
+      renderer.setAnimationLoop(modelHidden ? null : renderModel);
     },
     (progress) => {
       if (progress.lengthComputable) {
@@ -426,6 +451,35 @@ function initializeBrainViewer() {
     selectRegion(null);
     controls.reset();
     controls.autoRotate = !reducedMotion;
+    autoRotateBeforePause = controls.autoRotate;
+  });
+
+  modelToggle.addEventListener("click", () => {
+    modelHidden = !modelHidden;
+    stage.classList.toggle("is-paused", modelHidden);
+    brainCanvas.setAttribute("aria-hidden", String(modelHidden));
+    modelToggle.setAttribute("aria-expanded", String(!modelHidden));
+    modelToggle.textContent = modelHidden ? "Show model" : "Hide model";
+
+    if (modelHidden) {
+      autoRotateBeforePause = controls.autoRotate;
+      controls.autoRotate = false;
+      controls.enabled = false;
+      if (window.gsap) {
+        gsap.killTweensOf(camera.position);
+        gsap.killTweensOf(controls.target);
+      }
+      renderer.setAnimationLoop(null);
+      setOrbitAnimation(false);
+      status.textContent = "3D model paused to save processing power.";
+      return;
+    }
+
+    controls.enabled = true;
+    controls.autoRotate = autoRotateBeforePause;
+    status.textContent = "3D brain model ready.";
+    renderer.setAnimationLoop(renderModel);
+    setOrbitAnimation(true);
   });
 }
 
@@ -446,7 +500,13 @@ function selectOrgan(name) {
   document.querySelector("#organ-description").textContent = info.description;
   document.querySelector("#organ-tip").textContent = info.tip;
   document.querySelector("#organ-fact").textContent = info.fact;
-  document.querySelector("#organ-symbol").textContent = info.symbol;
+  heartButton.textContent = info.symbol;
+  heartButton.disabled = name !== "heart";
+  heartButton.setAttribute(
+    "aria-label",
+    name === "heart" ? "Trigger a gentle heartbeat animation" : `${info.title} symbol; select Heart to enable the heartbeat button`
+  );
+  heartButton.title = name === "heart" ? "Press for a gentle heartbeat animation" : `${info.title} symbol`;
   document.querySelector("#organ-art-label").textContent = info.system;
   document.querySelector("#organ-art").dataset.organ = name;
 
@@ -464,15 +524,43 @@ function selectOrgan(name) {
 
 organTabs.forEach((tab) => tab.addEventListener("click", () => selectOrgan(tab.dataset.organ)));
 
+const heartbeatCooldown = 750;
+let lastHeartbeatPress = -Infinity;
+heartButton.addEventListener("click", () => {
+  const now = performance.now();
+  if (now - lastHeartbeatPress < heartbeatCooldown) return;
+  lastHeartbeatPress = now;
+
+  if (reducedMotion) {
+    heartbeatStatus.textContent = "Heartbeat screen motion is disabled by your reduced motion setting.";
+    return;
+  }
+
+  if (window.anime) anime.remove("#organ-symbol");
+  heartButton.classList.remove("is-pressed");
+  void heartButton.offsetWidth;
+  heartButton.classList.add("is-pressed");
+
+  document.body.classList.remove("is-heartbeat-shaking");
+  void document.body.offsetWidth;
+  document.body.classList.add("is-heartbeat-shaking");
+  heartbeatStatus.textContent = "A gentle heartbeat pulse.";
+});
+
+heartButton.addEventListener("animationend", (event) => {
+  if (event.animationName === "heart-button-press") {
+    heartButton.classList.remove("is-pressed");
+  }
+});
+
+document.body.addEventListener("animationend", (event) => {
+  if (event.animationName === "heartbeat-screen-shake") {
+    document.body.classList.remove("is-heartbeat-shaking");
+  }
+});
+
 if (!reducedMotion) {
   if (window.anime) {
-    anime({
-      targets: ".viewer-orbit.orbit-two",
-      rotate: "1turn",
-      duration: 50000,
-      loop: true,
-      easing: "linear"
-    });
     initializeSectionAnimations();
   }
 

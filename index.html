@@ -19,8 +19,8 @@
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#body-map">Explore your body</a>
-        <a href="everyday.html">Everyday care</a>
-        <a href="registrations.html">GP list trends</a>
+        <a href="#everyday">Everyday care</a>
+        <a href="#registration-overview">GP list trends</a>
       </nav>
       <a class="header-cta" href="#body-map">Start exploring <span aria-hidden="true">↘</span></a>
     </header>
@@ -60,6 +60,7 @@
           <div class="model-toolbar">
             <span class="model-file">ASSET / BRAIN.FBX</span>
             <span class="model-hint" id="brain-region-status" aria-live="polite">SELECT AN AREA IN THE TEXT</span>
+            <button class="model-toggle" id="brain-model-toggle" type="button" aria-controls="brain-viewer" aria-expanded="true" disabled>Hide model</button>
             <button class="model-reset" id="brain-reset" type="button" disabled>Reset view <span aria-hidden="true">↺</span></button>
           </div>
         </div>
@@ -100,10 +101,10 @@
             </div>
           </div>
           <article class="organ-card" aria-live="polite" aria-atomic="true">
-            <div class="organ-card-art" id="organ-art">
+            <div class="organ-card-art" id="organ-art" data-organ="heart">
               <span class="card-orbit card-orbit-one"></span>
               <span class="card-orbit card-orbit-two"></span>
-              <span class="organ-symbol" id="organ-symbol" aria-hidden="true">♡</span>
+              <button class="organ-symbol" id="organ-symbol" type="button" aria-label="Trigger a gentle heartbeat animation" title="Press for a gentle heartbeat animation">♥</button>
               <span class="art-label art-label-top" id="organ-art-label">THE CIRCULATORY SYSTEM</span>
               <span class="art-label art-label-bottom">ALWAYS ON YOUR SIDE</span>
               <span class="art-coordinate">06° / 24°</span>
@@ -117,10 +118,10 @@
             </div>
           </article>
         </div>
+        <p class="visually-hidden" id="heartbeat-status" role="status" aria-live="polite"></p>
       </section>
 
       <section class="goal-section" id="goal-3">
-        <div class="goal-topline"><span>THE BIGGER PICTURE</span><span>UNITED NATIONS&nbsp; / &nbsp;SDG 03</span></div>
         <div class="goal-content">
           <div class="goal-copy">
             <p class="eyebrow"><span class="goal-dot"></span> Good health &amp; well-being</p>
@@ -128,11 +129,225 @@
             <p>The UN Department of Economic and Social Affairs (UN DESA) supports follow-up on the Sustainable Development Goals. Goal 3 is a global commitment to ensure healthy lives and promote well-being for everyone, at every age—including better access to care, preventing illness, and supporting mental health.</p>
             <a class="goal-link" href="https://www.un.org/sustainabledevelopment/health/" target="_blank" rel="noreferrer">Explore the UN’s Goal 3 <span aria-hidden="true">↗</span></a>
             <a class="goal-link goal-link-secondary" href="https://sdgs.un.org/goals/goal3" target="_blank" rel="noreferrer">See Goal 3 with UN DESA <span aria-hidden="true">↗</span></a>
-            <a class="goal-link goal-link-trend" href="registrations.html">Explore GP registration trends <span aria-hidden="true">↗</span></a>
+            <a class="goal-link goal-link-trend" href="#registration-overview">Explore GP registration trends <span aria-hidden="true">↗</span></a>
           </div>
           <div class="goal-aside"><p>Better health is personal—and it’s something we can work toward together.</p><span class="goal-aside-caption">A GLOBAL GOAL. A HUMAN THING.</span></div>
         </div>
-        <div class="goal-bottom"><span>GOOD HEALTH IS A SHARED FOUNDATION</span><span>TAKE CARE OUT THERE&nbsp; <b>♥</b></span></div>
+        
+      </section>
+
+      <section class="everyday-section everyday-page-section" id="everyday" data-flow-reveal>
+        <div class="everyday-inner section-wrap">
+          <div class="everyday-heading" data-flow-item>
+            <p class="eyebrow">Tiny steps, real care</p>
+            <h2>Good health lives<br>in the <em>everyday.</em></h2>
+            <p>There’s no perfect routine. Start with one small thing that feels possible for you today.</p>
+            <span class="everyday-scribble" aria-hidden="true">↘</span>
+          </div>
+          <div class="habit-list" aria-label="Choose an everyday care idea" data-flow-item>
+            <button class="habit-item" type="button" data-habit="move" aria-pressed="false">
+              <span class="habit-icon icon-move" aria-hidden="true">↗</span>
+              <span class="habit-content"><span class="habit-title">Move in a way that feels good</span><span class="habit-detail">Stretch, stroll, dance—make it yours.</span></span>
+              <span class="habit-check" aria-hidden="true">+</span>
+            </button>
+            <button class="habit-item" type="button" data-habit="rest" aria-pressed="false">
+              <span class="habit-icon icon-rest" aria-hidden="true">☾</span>
+              <span class="habit-content"><span class="habit-title">Make room for rest</span><span class="habit-detail">A pause is productive, too.</span></span>
+              <span class="habit-check" aria-hidden="true">+</span>
+            </button>
+            <button class="habit-item" type="button" data-habit="connect" aria-pressed="false">
+              <span class="habit-icon icon-connect" aria-hidden="true">◎</span>
+              <span class="habit-content"><span class="habit-title">Check in with someone</span><span class="habit-detail">Connection can be a kind of care.</span></span>
+              <span class="habit-check" aria-hidden="true">+</span>
+            </button>
+            <button class="habit-item" type="button" data-habit="help" aria-pressed="false">
+              <span class="habit-icon icon-help" aria-hidden="true">✳</span>
+              <span class="habit-content"><span class="habit-title">Ask for help when you need it</span><span class="habit-detail">A trusted person or health professional can help.</span></span>
+              <span class="habit-check" aria-hidden="true">+</span>
+            </button>
+            <div class="habit-feedback" id="habit-feedback" aria-live="polite">Pick one to make it your small step for today.</div>
+          </div>
+        </div>
+        <p class="section-side-note" aria-hidden="true">NO PERFECT ROUTINE REQUIRED</p>
+      </section>
+
+      <section class="health-dimensions-section" aria-labelledby="health-dimensions-title" data-flow-reveal>
+        <div class="health-dimensions-heading" data-flow-item>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A whole-person view</p>
+            <h2 id="health-dimensions-title">Health has many<br><em>dimensions.</em></h2>
+          </div>
+          <p>Choose a level along each axis based on how supported you feel. All axes start at level 3 as a neutral point.</p>
+        </div>
+
+        <div class="dimensions-explorer">
+          <div class="radar-panel" data-flow-item>
+            <svg class="radar-chart" viewBox="0 0 700 500" role="group" aria-labelledby="radar-title radar-description">
+              <title id="radar-title">Interactive radar chart of health dimensions</title>
+              <desc id="radar-description">A five-axis self-reflection chart for physical activity, sleep, nutrition, mental well-being, and hydration. Choose a level from 1 to 5 on each axis.</desc>
+              <g class="radar-grid" aria-hidden="true">
+                <polygon points="350,249 379,270 368,305 332,305 321,270"></polygon>
+                <polygon points="350,218 409,261 386,330 314,330 291,261"></polygon>
+                <polygon points="350,187 438,251 405,355 295,355 262,251"></polygon>
+                <polygon points="350,156 468,242 423,380 277,380 232,242"></polygon>
+                <polygon points="350,125 497,232 441,405 259,405 203,232"></polygon>
+              </g>
+              <polygon class="radar-profile" id="radar-profile" points="350,187 438,251 405,355 295,355 262,251" aria-hidden="true"></polygon>
+              <g class="radar-axes" aria-hidden="true">
+                <line class="radar-axis is-active" data-axis="activity" x1="350" y1="280" x2="350" y2="125"></line>
+                <line class="radar-axis" data-axis="sleep" x1="350" y1="280" x2="497" y2="232"></line>
+                <line class="radar-axis" data-axis="nutrition" x1="350" y1="280" x2="441" y2="405"></line>
+                <line class="radar-axis" data-axis="mental" x1="350" y1="280" x2="259" y2="405"></line>
+                <line class="radar-axis" data-axis="hydration" x1="350" y1="280" x2="203" y2="232"></line>
+              </g>
+              <g class="radar-level-labels" aria-hidden="true">
+                <text x="337" y="253">1</text>
+                <text x="337" y="222">2</text>
+                <text x="337" y="191">3</text>
+                <text x="337" y="160">4</text>
+                <text x="337" y="129">5</text>
+              </g>
+              <g id="radar-tier-controls"></g>
+              <circle class="radar-center" cx="350" cy="280" r="4" aria-hidden="true"></circle>
+              <g class="radar-category is-active" data-dimension="activity" role="button" tabindex="0" aria-pressed="true" aria-label="Physical activity">
+                <text class="radar-label" x="350" y="70" text-anchor="middle">Physical activity</text>
+              </g>
+              <g class="radar-category" data-dimension="sleep" role="button" tabindex="0" aria-pressed="false" aria-label="Sleep">
+                <text class="radar-label" x="552" y="238" text-anchor="start">Sleep</text>
+              </g>
+              <g class="radar-category" data-dimension="nutrition" role="button" tabindex="0" aria-pressed="false" aria-label="Nutrition">
+                <text class="radar-label" x="466" y="460" text-anchor="middle">Nutrition</text>
+              </g>
+              <g class="radar-category" data-dimension="mental" role="button" tabindex="0" aria-pressed="false" aria-label="Mental well-being">
+                <text class="radar-label" x="234" y="460" text-anchor="middle">Mental well-being</text>
+              </g>
+              <g class="radar-category" data-dimension="hydration" role="button" tabindex="0" aria-pressed="false" aria-label="Hydration">
+                <text class="radar-label" x="148" y="238" text-anchor="end">Hydration</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="dimension-panel" data-flow-item>
+            <p class="mini-label">EXPLORE A DIMENSION</p>
+            <div class="dimension-buttons" role="group" aria-label="Health dimensions">
+              <button class="dimension-button is-active" type="button" data-dimension="activity" aria-pressed="true">Physical activity</button>
+              <button class="dimension-button" type="button" data-dimension="sleep" aria-pressed="false">Sleep</button>
+              <button class="dimension-button" type="button" data-dimension="nutrition" aria-pressed="false">Nutrition</button>
+              <button class="dimension-button" type="button" data-dimension="mental" aria-pressed="false">Mental well-being</button>
+              <button class="dimension-button" type="button" data-dimension="hydration" aria-pressed="false">Hydration</button>
+            </div>
+            <div class="dimension-detail" aria-live="polite">
+              <h3 id="dimension-title">Physical activity · Level 3 — Mixed</h3>
+              <p id="dimension-description">Your activity is mixed. Regular movement you enjoy can support heart and lung fitness, muscles, bones, mood, and sleep.</p>
+            </div>
+            <p class="dimension-note">This is a personal reflection, not a medical measurement or diagnosis. Needs vary, and level 5 is simply the highest self-rating.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="registration-hero" id="registration-overview" data-flow-reveal>
+        <div class="registration-hero-copy" data-flow-item>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> England · November snapshots</p>
+          <h2>How GP lists<br><em>have changed.</em></h2>
+          <p class="registration-lede">A decade of NHS figures shows how many people were registered with a GP practice in England each November.</p>
+          <a class="round-link" href="#registration-trend">
+            <span class="round-link-icon" aria-hidden="true">↓</span>
+            <span>Explore the trend</span>
+          </a>
+        </div>
+        <aside class="registration-latest" aria-label="Latest GP registration total" data-flow-item>
+          <p class="registration-latest-label">LATEST SNAPSHOT <span>01 NOV 2026</span></p>
+          <strong id="registration-latest-total">62,878,777</strong>
+          <p>patients registered with GP practices in England</p>
+          <div class="registration-latest-rule"></div>
+          <div class="registration-change">
+            <span>Change since November 2017</span>
+            <strong id="registration-long-change">+4,067,490 <small>(+6.9%)</small></strong>
+          </div>
+        </aside>
+      </section>
+
+      <section class="registration-trend-section" id="registration-trend">
+        <div class="registration-content">
+          <div class="registration-section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> The long view · 2017–2026</p>
+              <h2>More people on GP lists,<br><em>with a recent dip.</em></h2>
+            </div>
+            <p class="registration-heading-note">Focus, hover, or tap a point to inspect that year. The figures are point-in-time totals, not new registrations counted during the year.</p>
+          </div>
+
+          <figure class="registration-chart-card">
+            <div class="registration-chart-topline">
+              <span>REGISTERED PATIENTS · ENGLAND</span>
+              <span>SNAPSHOT EACH 1 NOVEMBER</span>
+            </div>
+            <svg id="registration-chart" viewBox="0 0 1000 460" role="img" aria-labelledby="registration-chart-title registration-chart-description">
+              <title id="registration-chart-title">Patients registered with GP practices in England, November 2017 to November 2026</title>
+              <desc id="registration-chart-description">An interactive line chart of annual NHS England patient-list totals. Use the data table below for exact figures.</desc>
+            </svg>
+            <div class="registration-readout" id="registration-readout" role="status" aria-live="polite">
+              November 2026: 62,878,777 patients registered in England.
+            </div>
+            <figcaption class="registration-chart-caption">The sharp fall in the latest year should be read alongside NHS England’s note about work to address patient-list inflation.</figcaption>
+          </figure>
+
+          <section class="registration-data-section" aria-labelledby="registration-data-title">
+            <div class="registration-data-heading">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> Exact figures</p>
+                <h2 id="registration-data-title">The yearly snapshots.</h2>
+              </div>
+              <p>Each number is the total registered-patient count reported for England on 1 November.</p>
+            </div>
+            <div class="registration-table-wrap">
+              <table class="registration-table" id="registration-data">
+                <caption>Patients registered at a GP practice in England, November snapshots 2017–2026</caption>
+                <thead>
+                  <tr><th scope="col">Snapshot</th><th scope="col">Patients registered</th><th scope="col">NHS source</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-year="2017"><th scope="row">November 2017</th><td data-value="58811287">58,811,287</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2017" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2018"><th scope="row">November 2018</th><td data-value="59503377">59,503,377</td><td><a href="https://files.digital.nhs.uk/6C/CD5E28/gp-reg-pat-prac-all-nov-18.csv" target="_blank" rel="noreferrer">Totals CSV ↗</a></td></tr>
+                  <tr data-year="2019"><th scope="row">November 2019</th><td data-value="60224288">60,224,288</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2019" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2020"><th scope="row">November 2020</th><td data-value="60528446">60,528,446</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2020" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2021"><th scope="row">November 2021</th><td data-value="61300225">61,300,225</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2021" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2022"><th scope="row">November 2022</th><td data-value="62099073">62,099,073</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2022" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2023"><th scope="row">November 2023</th><td data-value="62949472">62,949,472</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2023" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2024"><th scope="row">November 2024</th><td data-value="63669331">63,669,331</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2024" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2025"><th scope="row">November 2025</th><td data-value="63947100">63,947,100</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2025" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                  <tr data-year="2026"><th scope="row">November 2026</th><td data-value="62878777">62,878,777</td><td><a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice/november-2026" target="_blank" rel="noreferrer">Publication ↗</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="registration-source-note">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> About the data</p>
+            <h2>List size is not the same as registrations made.</h2>
+            <p>The API in the brief is for GP practices to submit patient-transfer management information. NHS England says it uses HTTP POST and does not let users read submitted data. This page instead uses the official <a href="https://digital.nhs.uk/data-and-information/publications/statistical/patients-registered-at-a-gp-practice" target="_blank" rel="noreferrer">Patients Registered at a GP Practice</a> statistics to chart the number of people on GP lists.</p>
+            <p>The NHS changed the data source from NHAIS to PDS in 2024. The November 2026 release also reports work to address patient-list inflation. These changes are important context when interpreting the trend.</p>
+            <a class="registration-api-link" href="https://www.api.gov.uk/nd/gp-registrations-management-information/#gp-registrations-management-information-api" target="_blank" rel="noreferrer">Read the GP Registrations Management Information API details ↗</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="registration-next-step" aria-labelledby="registration-next-step-title" data-flow-reveal>
+        <div class="registration-next-step-inner">
+          <div data-flow-item>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A small step · Goal 3</p>
+            <h2 id="registration-next-step-title">Care starts with a <em>connection.</em></h2>
+          </div>
+          <div class="registration-next-step-copy" data-flow-item>
+            <p>Being registered with a GP practice gives you a place to turn for advice, treatment and ongoing care, including preventive support when appropriate. In England, registering is free.</p>
+            <p>If you are unsure whether you are registered, check with your practice. If you are not, find a local GP and see how to join. Already registered? Encourage a friend, family member or neighbour to check theirs too.</p>
+            <p>Each connection to care is one practical step toward UN Sustainable Development Goal 3: ensuring healthy lives and promoting well-being for everyone, at every age.</p>
+            <div class="registration-next-step-actions">
+              <a href="https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/" target="_blank" rel="noreferrer">How to register with a GP ↗</a>
+              <a href="https://sdgs.un.org/goals/goal3" target="_blank" rel="noreferrer">Explore UN Goal 3 ↗</a>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -151,5 +366,7 @@
     <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="everyday.js" defer></script>
+    <script src="registrations.js" defer></script>
   </body>
 </html>
