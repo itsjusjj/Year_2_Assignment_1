@@ -3,7 +3,10 @@
   --paper: #f5f3ed;
   --paper-deep: #ebe8de;
   --ink: #202d29;
-  --muted: #727a70;
+  --muted: #5f6b61;
+  --text-micro: clamp(.75rem, .73rem + .12vw, .8125rem);
+  --text-small: clamp(.8125rem, .78rem + .16vw, .9375rem);
+  --text-body: clamp(.9375rem, .91rem + .2vw, 1.0625rem);
   --green: #245c4b;
   --green-dark: #193e34;
   --lime: #d3ef73;
@@ -20,14 +23,28 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--paper); scroll-behavior: smooth; scroll-padding-top: 85px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+html { font-size: 100%; background: var(--paper); scroll-behavior: smooth; scroll-padding-top: 85px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
 button, a { color: inherit; font: inherit; }
 a { text-decoration: none; }
 button { cursor: pointer; }
 ::selection { color: var(--ink); background: var(--lime); }
 
 .site-header { height: 78px; padding: 0 5.2%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); position: relative; z-index: 5; }
+body.is-brain-intro { overflow: hidden; }
+body.is-brain-intro .site-header,
+body.is-brain-intro .hero-copy,
+body.is-brain-intro .art-caption,
+body.is-brain-intro .model-toolbar,
+body.is-brain-intro .hero-side-label,
+body.is-brain-intro .brain-viewer-status,
+body.is-brain-intro .intro-strip,
+body.is-brain-intro main > section:not(.hero),
+body.is-brain-intro .site-footer { visibility: hidden; }
+body.is-brain-intro .site-header { display: none; }
+body.is-brain-intro .hero { height: 100vh; min-height: 100vh; padding: 0; display: block; }
+body.is-brain-intro .hero-art { position: absolute; inset: 0; min-height: 0; margin: 0; display: block; }
+body.is-brain-intro .brain-viewer { position: absolute; inset: 0; min-height: 0; margin: 0; }
 .wordmark { display: inline-flex; gap: 9px; align-items: center; font: 800 17px var(--font-display); letter-spacing: -.8px; }
 .wordmark-icon { width: 23px; height: 23px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--green); color: var(--lime); font: 500 18px var(--font-body); }
 .wordmark-period { color: var(--orange); }
@@ -426,6 +443,132 @@ body.is-heartbeat-shaking { animation: heartbeat-screen-shake 480ms var(--motion
   .registration-footer .footer-note { grid-column: 2; grid-row: 1; max-width: 130px; }
   .registration-footer > p:not(.disclaimer) { grid-row: 2; }
 }
+
+body { font-size: var(--text-body); }
+.main-nav,
+.header-cta,
+.brain-term,
+.round-link,
+.dimension-button,
+.goal-link,
+.registration-api-link,
+.registration-next-step-actions a { font-size: var(--text-small); }
+.eyebrow,
+.hero-note,
+.brain-viewer-status,
+.model-file,
+.model-hint,
+.model-reset,
+.model-toggle,
+.art-caption,
+.strip-index,
+.mini-label,
+.art-label,
+.art-coordinate,
+.status-chip,
+.habit-feedback,
+.section-side-note,
+.dimension-note,
+.goal-topline,
+.goal-bottom,
+.goal-aside-caption,
+.footer-note,
+.registration-latest-label,
+.registration-chart-topline,
+.registration-table caption,
+.registration-table thead th { font-size: var(--text-micro); }
+.hero-intro,
+.brain-fact,
+.section-lede,
+.organ-description,
+.fact-line,
+.everyday-heading > p:not(.eyebrow),
+.health-dimensions-copy p,
+.dimension-detail p,
+.goal-copy > p:not(.eyebrow),
+.registration-lede,
+.registration-latest > p:not(.registration-latest-label),
+.registration-data-heading > p,
+.registration-source-note > p:not(.eyebrow),
+.registration-next-step-copy > p,
+.site-footer > p:not(.disclaimer) { font-size: var(--text-body); }
+.brain-instruction,
+.tab-tip,
+.sidebar-note p,
+.habit-title,
+.habit-detail,
+.dimension-button,
+.registration-change,
+.registration-heading-note,
+.registration-table th,
+.registration-table td,
+.registration-readout,
+.registration-chart-caption,
+.disclaimer { font-size: var(--text-small); }
+.registration-change strong { font-size: var(--text-small); }
+.registration-change small { font-size: var(--text-micro); }
+.registration-grid text,
+.registration-year-axis text { font-size: var(--text-micro); }
+.radar-level-labels text { font-size: 16px; }
+.hero h1 { font-size: clamp(3.5rem, 7vw, 5.875rem); letter-spacing: -.055em; }
+h2 { font-size: clamp(2.5rem, 5.3vw, 4.125rem); letter-spacing: -.045em; }
+.everyday-heading h1,
+.everyday-heading h2 { font-size: clamp(2.4375rem, 4.7vw, 3.6875rem); }
+.health-dimensions-heading h2 { font-size: clamp(2.5rem, 5vw, 3.875rem); }
+.goal-copy h2 { font-size: clamp(2.3125rem, 4.7vw, 3.5625rem); }
+.registration-hero h1,
+.registration-hero h2 { font-size: clamp(3.375rem, 7vw, 5.5rem); }
+.registration-section-heading h2,
+.registration-data-heading h2,
+.registration-source-note h2,
+.registration-next-step h2 { font-size: clamp(2.4375rem, 5vw, 3.875rem); }
+.organ-copy h3 { font-size: 2.3125rem; }
+.dimension-detail h3 { font-size: 1.5rem; }
+.hero-note,
+.fact-line,
+.art-coordinate,
+.section-side-note,
+.mini-label,
+.model-file,
+.model-hint,
+.registration-chart-topline,
+.disclaimer,
+.registration-chart-caption,
+.registration-table caption,
+.registration-table thead th { color: var(--muted); }
+.strip-index { color: rgba(255,255,255,.78); }
+.goal-aside-caption { color: rgba(245,243,237,.74); }
+.registration-chart-topline { flex-wrap: wrap; }
+.goal-topline,
+.goal-bottom { color: rgba(245,243,237,.78); }
+
+@media (max-width: 1100px) {
+  .registration-chart-wrap { overflow-x: auto; }
+  #registration-chart { min-width: 700px; }
+  .registration-grid text,
+  .registration-year-axis text { font-size: 16px; }
+}
+
+@media (max-width: 650px) {
+  .radar-panel { overflow-x: auto; }
+  .radar-chart { min-width: 480px; }
+  #registration-chart { min-width: 600px; }
+  .registration-grid text,
+  .registration-year-axis text { font-size: 20px; }
+  .hero h1 { font-size: clamp(3.5rem, 15vw, 5.125rem); }
+  h2 { font-size: clamp(2.5rem, 11vw, 3.0625rem); }
+  .everyday-heading h1,
+  .everyday-heading h2 { font-size: clamp(2.4375rem, 12vw, 3rem); }
+  .health-dimensions-heading h2,
+  .goal-copy h2 { font-size: clamp(2.5rem, 11vw, 2.875rem); }
+  .registration-hero h1,
+  .registration-hero h2 { font-size: clamp(3.25rem, 14vw, 4.6875rem); }
+  .registration-section-heading h2,
+  .registration-data-heading h2,
+  .registration-source-note h2,
+  .registration-next-step h2 { font-size: clamp(2.4375rem, 11vw, 2.6875rem); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   body.is-heartbeat-shaking { animation: none !important; }

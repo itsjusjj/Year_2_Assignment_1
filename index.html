@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
   </head>
-  <body>
+  <body class="is-brain-intro">
     <header class="site-header">
       <a class="wordmark" href="#top" aria-label="Health Matters home">
         <span class="wordmark-icon" aria-hidden="true">+</span>
@@ -287,10 +287,12 @@
               <span>REGISTERED PATIENTS · ENGLAND</span>
               <span>SNAPSHOT EACH 1 NOVEMBER</span>
             </div>
-            <svg id="registration-chart" viewBox="0 0 1000 460" role="img" aria-labelledby="registration-chart-title registration-chart-description">
-              <title id="registration-chart-title">Patients registered with GP practices in England, November 2017 to November 2026</title>
-              <desc id="registration-chart-description">An interactive line chart of annual NHS England patient-list totals. Use the data table below for exact figures.</desc>
-            </svg>
+            <div class="registration-chart-wrap">
+              <svg id="registration-chart" viewBox="0 0 1000 460" role="img" aria-labelledby="registration-chart-title registration-chart-description">
+                <title id="registration-chart-title">Patients registered with GP practices in England, November 2017 to November 2026</title>
+                <desc id="registration-chart-description">An interactive line chart of annual NHS England patient-list totals. Use the data table below for exact figures.</desc>
+              </svg>
+            </div>
             <div class="registration-readout" id="registration-readout" role="status" aria-live="polite">
               November 2026: 62,878,777 patients registered in England.
             </div>

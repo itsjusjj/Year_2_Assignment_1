@@ -222,6 +222,7 @@ function initializeBrainViewer() {
     viewerError = true;
     stage.classList.add("has-error");
     status.textContent = message;
+    document.body.classList.remove("is-brain-intro");
     if (selectedRegion) {
       regionStatus.textContent = "MODEL UNAVAILABLE";
       selectionStatus.textContent = "The 3D model is unavailable. Check the message over the viewer.";
@@ -344,12 +345,26 @@ function initializeBrainViewer() {
           Object.keys(regionDefinitions).map((name) => [name, new Uint8Array(position.count)])
         );
         const colors = new Float32Array(position.count * 3);
+        const startPositions = new Float32Array(position.count * 3);
+        const assemblyDelays = new Float32Array(position.count);
         const point = new THREE.Vector3();
         for (let index = 0; index < position.count; index += 1) {
           const offset = index * 3;
           colors[offset] = baseColor.r;
           colors[offset + 1] = baseColor.g;
           colors[offset + 2] = baseColor.b;
+
+          const directionZ = Math.random() * 2 - 1;
+          const directionAngle = Math.random() * Math.PI * 2;
+          const directionRadius = Math.sqrt(1 - directionZ * directionZ);
+          const scatterDistance = largestDimension * (0.18 + Math.random() * 0.42);
+          startPositions[offset] = position.array[offset]
+            + Math.cos(directionAngle) * directionRadius * scatterDistance;
+          startPositions[offset + 1] = position.array[offset + 1]
+            + directionZ * scatterDistance;
+          startPositions[offset + 2] = position.array[offset + 2]
+            + Math.sin(directionAngle) * directionRadius * scatterDistance;
+          assemblyDelays[index] = Math.random() * 0.45;
 
           point.fromBufferAttribute(position, index)
             .applyMatrix4(mesh.matrixWorld)
@@ -369,6 +384,8 @@ function initializeBrainViewer() {
         const colorAttribute = new THREE.BufferAttribute(colors, 3);
         colorAttribute.setUsage(THREE.DynamicDrawUsage);
         mesh.geometry.setAttribute("color", colorAttribute);
+        mesh.geometry.setAttribute("aStartPosition", new THREE.BufferAttribute(startPositions, 3));
+        mesh.geometry.setAttribute("aAssemblyDelay", new THREE.BufferAttribute(assemblyDelays, 1));
         pointSets.push({ mesh, masks, attribute: colorAttribute });
       });
 
@@ -386,8 +403,27 @@ function initializeBrainViewer() {
         vertexColors: true,
         depthWrite: false
       });
+      const assemblyProgress = { value: reducedMotion ? 1 : 0 };
+      pointMaterial.onBeforeCompile = (shader) => {
+        shader.uniforms.uAssemblyProgress = assemblyProgress;
+        shader.vertexShader = shader.vertexShader
+          .replace(
+            "#include <common>",
+            `#include <common>
+            attribute vec3 aStartPosition;
+            attribute float aAssemblyDelay;
+            uniform float uAssemblyProgress;`
+          )
+          .replace(
+            "#include <begin_vertex>",
+            `#include <begin_vertex>
+            float particleProgress = clamp((uAssemblyProgress - aAssemblyDelay) / (1.0 - aAssemblyDelay), 0.0, 1.0);
+            particleProgress = particleProgress * particleProgress * (3.0 - 2.0 * particleProgress);
+            transformed = mix(aStartPosition, transformed, particleProgress);`
+          );
+      };
       pointSets.forEach(({ mesh, masks, attribute }) => {
-        const points = new THREE.Points(mesh.geometry, pointMaterial.clone());
+        const points = new THREE.Points(mesh.geometry, pointMaterial);
         points.position.copy(mesh.position);
         points.quaternion.copy(mesh.quaternion);
         points.scale.copy(mesh.scale);
@@ -430,6 +466,16 @@ function initializeBrainViewer() {
         regionStatus.textContent = "SELECT AN AREA IN THE TEXT";
       }
       renderer.setAnimationLoop(modelHidden ? null : renderModel);
+      if (reducedMotion || !window.gsap) {
+        document.body.classList.remove("is-brain-intro");
+      } else {
+        gsap.to(assemblyProgress, {
+          value: 1,
+          duration: 2.6,
+          ease: "power2.inOut",
+          onComplete: () => document.body.classList.remove("is-brain-intro")
+        });
+      }
     },
     (progress) => {
       if (progress.lengthComputable) {
@@ -606,6 +652,5 @@ if (!reducedMotion) {
 
   if (window.gsap) {
     gsap.from(".hero-copy > *", { y: 18, opacity: 0, duration: 0.9, stagger: 0.1, ease: "power3.out" });
-    gsap.from(".brain-viewer", { y: 18, opacity: 0, duration: 1.1, delay: 0.15, ease: "power3.out" });
   }
 }
