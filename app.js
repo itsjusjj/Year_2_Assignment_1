@@ -90,6 +90,7 @@ function initializeBrainViewer() {
   let brainReady = false;
   let viewerError = false;
   let modelSize = 0;
+  let modelViewOffsetX = 0;
   let modelHidden = false;
   let autoRotateBeforePause = !reducedMotion;
   let introReady = false;
@@ -226,7 +227,9 @@ function initializeBrainViewer() {
     controls.autoRotate = false;
     autoRotateBeforePause = false;
     const direction = new THREE.Vector3(...definition.direction).normalize();
-    const destination = center.clone().addScaledVector(direction, modelSize * 1.55);
+    const focusCenter = center.clone();
+    focusCenter.x += modelViewOffsetX;
+    const destination = focusCenter.clone().addScaledVector(direction, modelSize * 1.55);
     if (!reducedMotion && window.gsap) {
       gsap.killTweensOf(camera.position);
       gsap.killTweensOf(controls.target);
@@ -239,16 +242,16 @@ function initializeBrainViewer() {
         onUpdate: () => controls.update()
       });
       gsap.to(controls.target, {
-        x: center.x,
-        y: center.y,
-        z: center.z,
+        x: focusCenter.x,
+        y: focusCenter.y,
+        z: focusCenter.z,
         duration: 1.05,
         ease: "power3.inOut",
         onUpdate: () => controls.update()
       });
     } else {
       camera.position.copy(destination);
-      controls.target.copy(center);
+      controls.target.copy(focusCenter);
       controls.update();
     }
     return true;
@@ -394,6 +397,11 @@ function initializeBrainViewer() {
         return;
       }
       modelSize = largestDimension;
+      modelViewOffsetX = window.innerWidth >= 1200
+        ? -largestDimension * 0.46
+        : window.innerWidth >= 900
+          ? -largestDimension * 0.22
+          : 0;
 
       const meshes = [];
       brain.traverse((object) => {
@@ -523,9 +531,9 @@ function initializeBrainViewer() {
 
       camera.near = largestDimension / 1000;
       camera.far = largestDimension * 20;
-      camera.position.set(0, 0, largestDimension * 1.75);
+      camera.position.set(modelViewOffsetX, 0, largestDimension * 1.75);
       camera.updateProjectionMatrix();
-      controls.target.set(0, 0, 0);
+      controls.target.set(modelViewOffsetX, 0, 0);
       controls.minDistance = largestDimension * 0.65;
       controls.maxDistance = largestDimension * 5;
       controls.update();

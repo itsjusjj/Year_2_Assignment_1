@@ -744,7 +744,6 @@ body.has-brain-background:not(.is-brain-intro) .hero-copy {
   width: min(58vw, 620px);
   max-width: 620px;
   padding: clamp(22px,3.2vw,44px);
-  border: 1px solid rgba(36,92,75,.14);
   border-radius: 20px;
   background: rgba(245,243,237,.82);
   backdrop-filter: blur(10px);
@@ -780,8 +779,16 @@ html.dark-mode body.has-brain-background:not(.is-brain-intro) .site-header {
   background: rgba(21,27,25,.78);
 }
 html.dark-mode body.has-brain-background:not(.is-brain-intro) .hero-copy {
-  border-color: rgba(237,242,232,.16);
   background: rgba(21,27,25,.88);
+}
+
+@media (min-width: 901px) {
+  body.has-brain-background:not(.is-brain-intro) .brain-viewer-glow,
+  body.has-brain-background:not(.is-brain-intro) .viewer-orbit { left: 65%; }
+}
+@media (min-width: 1200px) {
+  body.has-brain-background:not(.is-brain-intro) .brain-viewer-glow,
+  body.has-brain-background:not(.is-brain-intro) .viewer-orbit { left: 72%; }
 }
 
 @media (max-width: 650px) {
