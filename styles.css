@@ -722,3 +722,88 @@ html.dark-mode .registration-table a { color: #9bd5ff; }
   animation-duration: 700ms;
   animation-timing-function: ease-in-out;
 }
+
+body.has-brain-background:not(.is-brain-intro) .site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  background: rgba(245,243,237,.78);
+  backdrop-filter: blur(12px);
+}
+body.has-brain-background:not(.is-brain-intro) .hero {
+  display: block;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(112px,14vh,150px) clamp(24px,8vw,120px) 80px;
+}
+body.has-brain-background:not(.is-brain-intro) .hero-copy {
+  position: relative;
+  z-index: 2;
+  width: min(58vw, 620px);
+  max-width: 620px;
+  padding: clamp(22px,3.2vw,44px);
+  border: 1px solid rgba(36,92,75,.14);
+  border-radius: 20px;
+  background: rgba(245,243,237,.82);
+  backdrop-filter: blur(10px);
+}
+body.has-brain-background:not(.is-brain-intro) .hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  display: block;
+}
+body.has-brain-background:not(.is-brain-intro) .brain-viewer {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  flex: none;
+}
+body.has-brain-background:not(.is-brain-intro) .art-caption { top: 96px; }
+body.has-brain-background:not(.is-brain-intro) .model-toolbar {
+  position: absolute;
+  right: 5%;
+  bottom: 20px;
+  left: 55%;
+  z-index: 2;
+  margin: 0;
+}
+body.has-brain-background:not(.is-brain-intro) .hero-side-label { z-index: 1; }
+html.dark-mode body.has-brain-background:not(.is-brain-intro) .site-header {
+  background: rgba(21,27,25,.78);
+}
+html.dark-mode body.has-brain-background:not(.is-brain-intro) .hero-copy {
+  border-color: rgba(237,242,232,.16);
+  background: rgba(21,27,25,.88);
+}
+
+@media (max-width: 650px) {
+  body.has-brain-background:not(.is-brain-intro) .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 88px 20px 82px;
+  }
+  body.has-brain-background:not(.is-brain-intro) .hero-copy {
+    width: 100%;
+    max-width: none;
+    padding: 23px;
+    border-radius: 17px;
+    background: rgba(245,243,237,.76);
+  }
+  body.has-brain-background:not(.is-brain-intro) .art-caption { top: 75px; }
+  body.has-brain-background:not(.is-brain-intro) .model-toolbar {
+    right: 20px;
+    bottom: 14px;
+    left: 20px;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+  }
+  body.has-brain-background:not(.is-brain-intro) .hero-side-label { display: none; }
+}
