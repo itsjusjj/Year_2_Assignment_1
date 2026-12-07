@@ -222,7 +222,6 @@ function initializeBrainViewer() {
     viewerError = true;
     stage.classList.add("has-error");
     status.textContent = message;
-    document.dispatchEvent(new Event("health:brain-model-error"));
     if (selectedRegion) {
       regionStatus.textContent = "MODEL UNAVAILABLE";
       selectionStatus.textContent = "The 3D model is unavailable. Check the message over the viewer.";
@@ -431,7 +430,6 @@ function initializeBrainViewer() {
         regionStatus.textContent = "SELECT AN AREA IN THE TEXT";
       }
       renderer.setAnimationLoop(modelHidden ? null : renderModel);
-      document.dispatchEvent(new Event("health:brain-model-ready"));
     },
     (progress) => {
       if (progress.lengthComputable) {
