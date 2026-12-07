@@ -199,7 +199,7 @@ body.is-heartbeat-shaking { animation: heartbeat-screen-shake 480ms var(--motion
 .health-dimensions-copy p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .health-dimensions-copy p + p { margin-top: 4px; }
 .dimensions-explorer { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 5%; }
-.radar-panel { width: 100%; max-width: 650px; margin: 0 auto; }
+.radar-panel { width: 100%; max-width: 650px; margin: 0 auto; align-self: start; }
 .radar-chart { display: block; width: 100%; height: auto; overflow: visible; }
 .radar-grid polygon { fill: rgba(36,92,75,.025); stroke: rgba(36,92,75,.2); stroke-width: 1.2; }
 .radar-grid polygon:last-child { fill: rgba(36,92,75,.05); }
