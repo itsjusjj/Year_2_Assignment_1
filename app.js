@@ -92,7 +92,85 @@ function initializeBrainViewer() {
   let modelSize = 0;
   let modelHidden = false;
   let autoRotateBeforePause = !reducedMotion;
+  let introReady = false;
+  let introTransitioning = false;
+  let scrollRequested = false;
+  let touchStartY = null;
+  let introTransitionTimer;
+  const introBody = document.body;
   const orbit = stage.querySelector(".viewer-orbit.orbit-two");
+
+  const removeIntroInputListeners = () => {
+    document.removeEventListener("wheel", handleIntroWheel, true);
+    document.removeEventListener("keydown", handleIntroKeydown, true);
+    document.removeEventListener("touchstart", handleIntroTouchStart, true);
+    document.removeEventListener("touchmove", handleIntroTouchMove, true);
+  };
+  const finishIntroTransition = () => {
+    introBody.classList.remove("is-brain-intro");
+    window.scrollTo(0, 0);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        introBody.classList.remove("is-brain-intro-ready", "is-brain-intro-exiting");
+      });
+    });
+  };
+  const beginIntroTransition = () => {
+    if (!introReady || introTransitioning || viewerError) return;
+    introTransitioning = true;
+    removeIntroInputListeners();
+    if (reducedMotion) {
+      finishIntroTransition();
+      return;
+    }
+    introBody.classList.add("is-brain-intro-exiting");
+    introTransitionTimer = window.setTimeout(finishIntroTransition, 340);
+  };
+  const requestIntroTransition = () => {
+    scrollRequested = true;
+    beginIntroTransition();
+  };
+  const handleIntroWheel = (event) => {
+    if (!introBody.classList.contains("is-brain-intro") || (!event.deltaX && !event.deltaY)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    requestIntroTransition();
+  };
+  const handleIntroKeydown = (event) => {
+    if (!introBody.classList.contains("is-brain-intro")) return;
+    if (!["ArrowDown", "ArrowUp", "PageDown", "PageUp"].includes(event.key) && event.code !== "Space") return;
+    event.preventDefault();
+    requestIntroTransition();
+  };
+  const handleIntroTouchStart = (event) => {
+    if (!introBody.classList.contains("is-brain-intro") || event.touches.length !== 1) {
+      touchStartY = null;
+      return;
+    }
+    touchStartY = event.touches[0].clientY;
+    event.stopPropagation();
+  };
+  const handleIntroTouchMove = (event) => {
+    if (!introBody.classList.contains("is-brain-intro") || touchStartY === null || event.touches.length !== 1) return;
+    if (Math.abs(event.touches[0].clientY - touchStartY) < 24) return;
+    event.preventDefault();
+    event.stopPropagation();
+    touchStartY = null;
+    requestIntroTransition();
+  };
+  const completeBrainFormation = () => {
+    if (viewerError || !introBody.classList.contains("is-brain-intro")) return;
+    introReady = true;
+    introBody.classList.add("is-brain-intro-ready");
+    if (scrollRequested) beginIntroTransition();
+  };
+
+  if (introBody.classList.contains("is-brain-intro")) {
+    document.addEventListener("wheel", handleIntroWheel, { capture: true, passive: false });
+    document.addEventListener("keydown", handleIntroKeydown, true);
+    document.addEventListener("touchstart", handleIntroTouchStart, { capture: true, passive: true });
+    document.addEventListener("touchmove", handleIntroTouchMove, { capture: true, passive: false });
+  }
 
   const setOrbitAnimation = (enabled) => {
     if (!window.anime) return;
@@ -222,7 +300,9 @@ function initializeBrainViewer() {
     viewerError = true;
     stage.classList.add("has-error");
     status.textContent = message;
-    document.body.classList.remove("is-brain-intro");
+    if (introTransitionTimer) window.clearTimeout(introTransitionTimer);
+    removeIntroInputListeners();
+    introBody.classList.remove("is-brain-intro", "is-brain-intro-ready", "is-brain-intro-exiting");
     if (selectedRegion) {
       regionStatus.textContent = "MODEL UNAVAILABLE";
       selectionStatus.textContent = "The 3D model is unavailable. Check the message over the viewer.";
@@ -467,13 +547,14 @@ function initializeBrainViewer() {
       }
       renderer.setAnimationLoop(modelHidden ? null : renderModel);
       if (reducedMotion || !window.gsap) {
-        document.body.classList.remove("is-brain-intro");
+        assemblyProgress.value = 1;
+        completeBrainFormation();
       } else {
         gsap.to(assemblyProgress, {
           value: 1,
           duration: 2.6,
           ease: "power2.inOut",
-          onComplete: () => document.body.classList.remove("is-brain-intro")
+          onComplete: completeBrainFormation
         });
       }
     },

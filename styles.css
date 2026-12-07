@@ -31,7 +31,8 @@ button { cursor: pointer; }
 ::selection { color: var(--ink); background: var(--lime); }
 
 .site-header { height: 78px; padding: 0 5.2%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); position: relative; z-index: 5; }
-body.is-brain-intro { overflow: hidden; }
+body.is-brain-intro,
+body.is-brain-intro-exiting { overflow: hidden; }
 body.is-brain-intro .site-header,
 body.is-brain-intro .hero-copy,
 body.is-brain-intro .art-caption,
@@ -45,6 +46,20 @@ body.is-brain-intro .site-header { display: none; }
 body.is-brain-intro .hero { height: 100vh; min-height: 100vh; padding: 0; display: block; }
 body.is-brain-intro .hero-art { position: absolute; inset: 0; min-height: 0; margin: 0; display: block; }
 body.is-brain-intro .brain-viewer { position: absolute; inset: 0; min-height: 0; margin: 0; }
+.brain-intro-hint { position: fixed; z-index: 20; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); margin: 0; padding: 11px 15px; border: 1px solid rgba(36,92,75,.18); border-radius: 30px; color: var(--green-dark); background: rgba(245,243,237,.94); font: 500 12px var(--font-mono); letter-spacing: .04em; opacity: 0; visibility: hidden; transform: translate(-50%, 8px); pointer-events: none; transition: opacity var(--motion-medium) var(--motion-ease), transform var(--motion-medium) var(--motion-ease), visibility var(--motion-medium) var(--motion-ease); }
+.brain-intro-hint span { color: var(--orange); font-size: 16px; }
+body.is-brain-intro.is-brain-intro-ready .brain-intro-hint { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+body.is-brain-intro-exiting .brain-intro-hint { opacity: 0; transform: translate(-50%, -6px); }
+body.is-brain-intro-exiting .site-header,
+body.is-brain-intro-exiting .hero-copy,
+body.is-brain-intro-exiting .art-caption,
+body.is-brain-intro-exiting .model-toolbar,
+body.is-brain-intro-exiting .hero-side-label,
+body.is-brain-intro-exiting .intro-strip,
+body.is-brain-intro-exiting main > section:not(.hero),
+body.is-brain-intro-exiting .site-footer,
+body.is-brain-intro-exiting .brain-viewer { opacity: 0; transition: opacity var(--motion-medium) var(--motion-ease); }
+body.is-brain-intro-exiting .brain-viewer { transform: scale(.97); transition: opacity var(--motion-medium) var(--motion-ease), transform var(--motion-medium) var(--motion-ease); }
 .wordmark { display: inline-flex; gap: 9px; align-items: center; font: 800 17px var(--font-display); letter-spacing: -.8px; }
 .wordmark-icon { width: 23px; height: 23px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--green); color: var(--lime); font: 500 18px var(--font-body); }
 .wordmark-period { color: var(--orange); }
