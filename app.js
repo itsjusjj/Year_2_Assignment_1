@@ -30,8 +30,9 @@ const organInfo = {
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const organTabs = [...document.querySelectorAll(".organ-tab")];
-const heartButton = document.querySelector("#organ-symbol");
+const organButton = document.querySelector("#organ-symbol");
 const heartbeatStatus = document.querySelector("#heartbeat-status");
+let isDarkModeEnabled = false;
 
 function initializeSectionAnimations() {
   const flow = window.HealthMattersFlow;
@@ -500,13 +501,18 @@ function selectOrgan(name) {
   document.querySelector("#organ-description").textContent = info.description;
   document.querySelector("#organ-tip").textContent = info.tip;
   document.querySelector("#organ-fact").textContent = info.fact;
-  heartButton.textContent = info.symbol;
-  heartButton.disabled = name !== "heart";
-  heartButton.setAttribute(
-    "aria-label",
-    name === "heart" ? "Trigger a gentle heartbeat animation" : `${info.title} symbol; select Heart to enable the heartbeat button`
-  );
-  heartButton.title = name === "heart" ? "Press for a gentle heartbeat animation" : `${info.title} symbol`;
+  organButton.textContent = info.symbol;
+  organButton.disabled = false;
+  if (name === "brain") {
+    organButton.setAttribute("aria-label", isDarkModeEnabled ? "Turn dark mode off" : "Turn dark mode on");
+    organButton.setAttribute("aria-pressed", String(isDarkModeEnabled));
+  } else if (name === "lungs") {
+    organButton.setAttribute("aria-label", "Lungs symbol; no additional action yet");
+    organButton.removeAttribute("aria-pressed");
+  } else {
+    organButton.setAttribute("aria-label", "Trigger a gentle heartbeat animation");
+    organButton.removeAttribute("aria-pressed");
+  }
   document.querySelector("#organ-art-label").textContent = info.system;
   document.querySelector("#organ-art").dataset.organ = name;
 
@@ -524,32 +530,49 @@ function selectOrgan(name) {
 
 organTabs.forEach((tab) => tab.addEventListener("click", () => selectOrgan(tab.dataset.organ)));
 
-const heartbeatCooldown = 750;
-let lastHeartbeatPress = -Infinity;
-heartButton.addEventListener("click", () => {
+const organButtonCooldown = 750;
+let lastOrganButtonPress = -Infinity;
+organButton.addEventListener("click", () => {
   const now = performance.now();
-  if (now - lastHeartbeatPress < heartbeatCooldown) return;
-  lastHeartbeatPress = now;
+  if (now - lastOrganButtonPress < organButtonCooldown) return;
+  lastOrganButtonPress = now;
+
+  const selectedOrgan = document.querySelector("#organ-art").dataset.organ;
+  if (selectedOrgan === "brain") {
+    isDarkModeEnabled = !isDarkModeEnabled;
+    document.documentElement.classList.toggle("dark-mode", isDarkModeEnabled);
+    organButton.setAttribute("aria-pressed", String(isDarkModeEnabled));
+    organButton.setAttribute("aria-label", isDarkModeEnabled ? "Turn dark mode off" : "Turn dark mode on");
+    heartbeatStatus.textContent = `Dark mode ${isDarkModeEnabled ? "on" : "off"}.`;
+  } else if (selectedOrgan === "heart") {
+    heartbeatStatus.textContent = reducedMotion
+      ? "Heartbeat animation is disabled by your reduced motion setting."
+      : "A gentle heartbeat pulse.";
+  } else {
+    heartbeatStatus.textContent = reducedMotion
+      ? "No additional lung action yet. Motion effects are disabled by your reduced motion setting."
+      : "No additional lung action yet.";
+  }
 
   if (reducedMotion) {
-    heartbeatStatus.textContent = "Heartbeat screen motion is disabled by your reduced motion setting.";
     return;
   }
 
   if (window.anime) anime.remove("#organ-symbol");
-  heartButton.classList.remove("is-pressed");
-  void heartButton.offsetWidth;
-  heartButton.classList.add("is-pressed");
+  organButton.classList.remove("is-pressed");
+  void organButton.offsetWidth;
+  organButton.classList.add("is-pressed");
 
-  document.body.classList.remove("is-heartbeat-shaking");
-  void document.body.offsetWidth;
-  document.body.classList.add("is-heartbeat-shaking");
-  heartbeatStatus.textContent = "A gentle heartbeat pulse.";
+  if (selectedOrgan === "heart") {
+    document.body.classList.remove("is-heartbeat-shaking");
+    void document.body.offsetWidth;
+    document.body.classList.add("is-heartbeat-shaking");
+  }
 });
 
-heartButton.addEventListener("animationend", (event) => {
-  if (event.animationName === "heart-button-press") {
-    heartButton.classList.remove("is-pressed");
+organButton.addEventListener("animationend", (event) => {
+  if (event.animationName === "organ-button-press") {
+    organButton.classList.remove("is-pressed");
   }
 });
 
