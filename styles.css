@@ -211,7 +211,6 @@ body.is-heartbeat-shaking { animation: heartbeat-screen-shake 480ms var(--motion
 .radar-label { fill: var(--ink); font: 600 17px var(--font-display); transition: fill var(--motion-fast) var(--motion-ease); }
 .radar-category.is-active .radar-label { fill: var(--green); }
 .radar-category:focus-visible .radar-label { text-decoration: underline; }
-.radar-level-labels text { fill: var(--muted); font: 10px var(--font-mono); text-anchor: end; }
 .radar-tier { cursor: pointer; outline: none; }
 .radar-tier-hit { fill: transparent; pointer-events: all; }
 .radar-tier-dot { fill: var(--paper); stroke: var(--green); stroke-width: 2; transition: fill var(--motion-fast) var(--motion-ease), r 300ms var(--motion-ease), stroke var(--motion-fast) var(--motion-ease); }
@@ -509,7 +508,6 @@ body { font-size: var(--text-body); }
 .registration-change small { font-size: var(--text-micro); }
 .registration-grid text,
 .registration-year-axis text { font-size: var(--text-micro); }
-.radar-level-labels text { font-size: 16px; }
 .hero h1 { font-size: clamp(3.5rem, 7vw, 5.875rem); letter-spacing: -.055em; }
 h2 { font-size: clamp(2.5rem, 5.3vw, 4.125rem); letter-spacing: -.045em; }
 .everyday-heading h1,
