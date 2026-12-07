@@ -518,17 +518,32 @@ function selectOrgan(name) {
 
   if (!reducedMotion && window.anime) {
     anime.remove("#organ-symbol");
+    organButton.style.removeProperty("transform");
+    organButton.style.removeProperty("opacity");
     anime({
       targets: "#organ-symbol",
       scale: [0.92, 1],
       opacity: [0.75, 1],
       duration: 560,
-      easing: "easeOutCubic"
+      easing: "easeOutCubic",
+      complete: () => {
+        organButton.style.removeProperty("transform");
+        organButton.style.removeProperty("opacity");
+      }
     });
   }
 }
 
 organTabs.forEach((tab) => tab.addEventListener("click", () => selectOrgan(tab.dataset.organ)));
+
+function animateOrganButtonPress() {
+  if (window.anime) anime.remove("#organ-symbol");
+  organButton.style.removeProperty("transform");
+  organButton.style.removeProperty("opacity");
+  organButton.classList.remove("is-pressed");
+  void organButton.offsetWidth;
+  organButton.classList.add("is-pressed");
+}
 
 const organButtonCooldown = 750;
 let lastOrganButtonPress = -Infinity;
@@ -539,11 +554,20 @@ organButton.addEventListener("click", () => {
 
   const selectedOrgan = document.querySelector("#organ-art").dataset.organ;
   if (selectedOrgan === "brain") {
-    isDarkModeEnabled = !isDarkModeEnabled;
-    document.documentElement.classList.toggle("dark-mode", isDarkModeEnabled);
-    organButton.setAttribute("aria-pressed", String(isDarkModeEnabled));
-    organButton.setAttribute("aria-label", isDarkModeEnabled ? "Turn dark mode off" : "Turn dark mode on");
-    heartbeatStatus.textContent = `Dark mode ${isDarkModeEnabled ? "on" : "off"}.`;
+    const toggleDarkMode = () => {
+      isDarkModeEnabled = !isDarkModeEnabled;
+      document.documentElement.classList.toggle("dark-mode", isDarkModeEnabled);
+      organButton.setAttribute("aria-pressed", String(isDarkModeEnabled));
+      organButton.setAttribute("aria-label", isDarkModeEnabled ? "Turn dark mode off" : "Turn dark mode on");
+      heartbeatStatus.textContent = `Dark mode ${isDarkModeEnabled ? "on" : "off"}.`;
+      if (!reducedMotion) animateOrganButtonPress();
+    };
+
+    if (!reducedMotion && typeof document.startViewTransition === "function") {
+      document.startViewTransition(toggleDarkMode);
+    } else {
+      toggleDarkMode();
+    }
   } else if (selectedOrgan === "heart") {
     heartbeatStatus.textContent = reducedMotion
       ? "Heartbeat animation is disabled by your reduced motion setting."
@@ -558,10 +582,7 @@ organButton.addEventListener("click", () => {
     return;
   }
 
-  if (window.anime) anime.remove("#organ-symbol");
-  organButton.classList.remove("is-pressed");
-  void organButton.offsetWidth;
-  organButton.classList.add("is-pressed");
+  if (selectedOrgan !== "brain") animateOrganButtonPress();
 
   if (selectedOrgan === "heart") {
     document.body.classList.remove("is-heartbeat-shaking");

@@ -118,7 +118,8 @@ h2 em { color: var(--green); }
 .organ-symbol { padding: 0; border: 0; cursor: pointer; transition: background-color 300ms var(--motion-ease), color 300ms var(--motion-ease), transform 300ms var(--motion-ease); }
 .organ-card-art[data-organ="heart"] .organ-symbol { color: #fff; background: #c62828; box-shadow: 0 0 0 13px rgba(198,40,40,.12); }
 .organ-card-art[data-organ="brain"] .organ-symbol { color: #202d29; background: #78bdf1; box-shadow: 0 0 0 13px rgba(120,189,241,.18); }
-.organ-symbol:not(:disabled):hover { transform: scale(1.04); }
+.organ-symbol:not(:disabled):hover { transform: scale(1.05) translateY(-2px); }
+.organ-symbol:not(:disabled):active { transform: scale(.93) translateY(3px); }
 .organ-symbol.is-pressed { animation: organ-button-press 280ms var(--motion-ease); }
 .organ-symbol:focus-visible { outline: 3px solid var(--ink); outline-offset: 8px; }
 .organ-symbol:disabled { opacity: 1; cursor: default; }
@@ -563,3 +564,9 @@ html.dark-mode .radar-tier-dot { fill: var(--dark-surface-raised); stroke: var(-
 html.dark-mode .registration-grid text,
 html.dark-mode .registration-year-axis text { fill: var(--dark-muted); }
 html.dark-mode .registration-table a { color: #9bd5ff; }
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 700ms;
+  animation-timing-function: ease-in-out;
+}
