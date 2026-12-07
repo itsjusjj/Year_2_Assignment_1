@@ -90,7 +90,6 @@ function initializeBrainViewer() {
   let brainReady = false;
   let viewerError = false;
   let modelSize = 0;
-  let modelViewOffsetX = 0;
   let modelHidden = false;
   let autoRotateBeforePause = !reducedMotion;
   let introReady = false;
@@ -110,6 +109,7 @@ function initializeBrainViewer() {
   const finishIntroTransition = () => {
     introBody.classList.remove("is-brain-intro");
     window.scrollTo(0, 0);
+    syncModelViewOffset();
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         introBody.classList.remove("is-brain-intro-ready", "is-brain-intro-exiting");
@@ -227,9 +227,7 @@ function initializeBrainViewer() {
     controls.autoRotate = false;
     autoRotateBeforePause = false;
     const direction = new THREE.Vector3(...definition.direction).normalize();
-    const focusCenter = center.clone();
-    focusCenter.x += modelViewOffsetX;
-    const destination = focusCenter.clone().addScaledVector(direction, modelSize * 1.55);
+    const destination = center.clone().addScaledVector(direction, modelSize * 1.55);
     if (!reducedMotion && window.gsap) {
       gsap.killTweensOf(camera.position);
       gsap.killTweensOf(controls.target);
@@ -242,16 +240,16 @@ function initializeBrainViewer() {
         onUpdate: () => controls.update()
       });
       gsap.to(controls.target, {
-        x: focusCenter.x,
-        y: focusCenter.y,
-        z: focusCenter.z,
+        x: center.x,
+        y: center.y,
+        z: center.z,
         duration: 1.05,
         ease: "power3.inOut",
         onUpdate: () => controls.update()
       });
     } else {
       camera.position.copy(destination);
-      controls.target.copy(focusCenter);
+      controls.target.copy(center);
       controls.update();
     }
     return true;
@@ -363,12 +361,31 @@ function initializeBrainViewer() {
     renderer.render(scene, camera);
   };
 
+  const syncModelViewOffset = () => {
+    const { width, height } = stage.getBoundingClientRect();
+    if (!width || !height) return;
+    if (introBody.classList.contains("is-brain-intro")) {
+      camera.clearViewOffset();
+      camera.updateProjectionMatrix();
+      return;
+    }
+    if (!brainReady) return;
+
+    const targetFraction = window.matchMedia("(min-width: 1200px)").matches
+      ? 0.72
+      : window.matchMedia("(min-width: 901px)").matches
+        ? 0.65
+        : 0.5;
+    camera.setViewOffset(width, height, -(targetFraction - 0.5) * width, 0, width, height);
+  };
+
   const resizeViewer = () => {
     const { width, height } = stage.getBoundingClientRect();
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    syncModelViewOffset();
   };
 
   if (window.ResizeObserver) {
@@ -397,11 +414,6 @@ function initializeBrainViewer() {
         return;
       }
       modelSize = largestDimension;
-      modelViewOffsetX = window.innerWidth >= 1200
-        ? -largestDimension * 0.46
-        : window.innerWidth >= 900
-          ? -largestDimension * 0.22
-          : 0;
 
       const meshes = [];
       brain.traverse((object) => {
@@ -531,9 +543,9 @@ function initializeBrainViewer() {
 
       camera.near = largestDimension / 1000;
       camera.far = largestDimension * 20;
-      camera.position.set(modelViewOffsetX, 0, largestDimension * 1.75);
+      camera.position.set(0, 0, largestDimension * 1.75);
       camera.updateProjectionMatrix();
-      controls.target.set(modelViewOffsetX, 0, 0);
+      controls.target.set(0, 0, 0);
       controls.minDistance = largestDimension * 0.65;
       controls.maxDistance = largestDimension * 5;
       controls.update();
