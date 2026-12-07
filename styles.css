@@ -107,12 +107,11 @@ h2 em { color: var(--green); }
 .explorer-sidebar { padding: 29px 28px 20px 0; display: flex; flex-direction: column; }
 .mini-label { color: #737d72; font: 9px var(--font-mono); letter-spacing: .08em; }
 .explorer-sidebar > .mini-label { margin: 0 0 18px; }
-.organ-tab { display: flex; align-items: center; gap: 13px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; }
-.tab-name { flex: 1; font: 600 15px var(--font-display); }
-.tab-arrow { color: var(--orange); opacity: 0; transition: opacity var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease); }
-.organ-tab:hover .tab-arrow, .organ-tab.is-active .tab-arrow { opacity: 1; }
+.organ-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; }
+.tab-name { font: 600 15px var(--font-display); }
+.tab-tip { max-width: 180px; color: var(--muted); font-size: 10px; line-height: 1.55; }
 .organ-tab.is-active .tab-name { color: var(--green); }
-.organ-tab:hover .tab-arrow { transform: translate(2px,-2px); }
+.organ-tab.is-active .tab-tip { color: var(--green-dark); }
 .sidebar-note { display: flex; gap: 11px; align-items: start; margin-top: auto; padding-top: 48px; }
 .sidebar-note-icon { color: var(--orange); }
 .sidebar-note p { max-width: 148px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
@@ -160,10 +159,6 @@ body.is-heartbeat-shaking { animation: heartbeat-screen-shake 480ms var(--motion
 .status-chip span { display: inline-block; width: 6px; height: 6px; margin-right: 5px; background: #81a969; border-radius: 50%; }
 .organ-copy h3 { margin: 37px 0 10px; font: 600 37px var(--font-display); letter-spacing: -.06em; }
 .organ-description { max-width: 360px; margin-bottom: 20px; color: #5c675e; font-size: 12px; line-height: 1.8; }
-.care-tip { display: flex; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(32,45,41,.16); }
-.tip-icon { color: var(--orange); font-size: 15px; }
-.care-tip .mini-label { display: block; margin: 1px 0 6px; }
-.care-tip p { max-width: 330px; margin: 0; font-size: 11px; line-height: 1.65; }
 .fact-line { margin: auto 0 0; padding-top: 14px; color: #7a8378; font: 9px var(--font-mono); }
 
 .everyday-section { position: relative; padding: 111px 0 117px; overflow: hidden; background: var(--paper-deep); }
@@ -495,7 +490,6 @@ html.dark-mode .organ-card { background-color: var(--dark-surface-raised); }
 html.dark-mode .organ-card-art,
 html.dark-mode .organ-card-art[data-organ="lungs"],
 html.dark-mode .organ-card-art[data-organ="brain"] { background-color: #27312c; }
-html.dark-mode .care-tip { border-color: var(--line); }
 html.dark-mode .card-orbit { border-color: rgba(131,195,160,.3); }
 html.dark-mode .brain-viewer-glow {
   background: radial-gradient(circle, rgba(120,189,241,.2) 0 42%, rgba(120,189,241,.08) 64%, transparent 72%);

@@ -2,29 +2,26 @@ const organInfo = {
   heart: {
     title: "Your heart",
     system: "THE CIRCULATORY SYSTEM",
-    kicker: "KEEPING TIME",
+    kicker: "BEATING STRONG",
     symbol: "♥",
-    description: "About the size of your fist, your heart moves blood around your body. That blood carries oxygen and nutrients where they’re needed.",
-    tip: "Find movement you enjoy. A walk, a dance break, or a bike ride all count.",
-    fact: "Your heart beats around 100,000 times a day on average."
+    description: "The heart is a fist-sized organ that pumps blood throughout your body. It’s your circulatory system’s main organ. Muscle and tissue make up this powerhouse organ.",
+    fact: "Your heart walls are the muscles that contract (squeeze) and relax to send blood throughout your body. A layer of muscular tissue called the septum divides your heart walls into the left and right sides."
   },
   lungs: {
     title: "Your lungs",
     system: "THE RESPIRATORY SYSTEM",
     kicker: "BREATHING IN",
     symbol: "≈",
-    description: "Your lungs bring oxygen into your body when you breathe in, and help you breathe out carbon dioxide your body doesn’t need.",
-    tip: "Step outside for a little fresh air when you can, and avoid smoking or vaping.",
-    fact: "Your lungs work with your breathing muscles, including the diaphragm."
+    description: "Your lungs are a pair of organs that are the main part of your respiratory system, a network of structures and tissues that allow you to breathe. They pull air into your body so your tissues can get oxygen.",
+    fact: "You have two lungs, a right and a left. Many people think of them like balloons. But they’re actually made up of spongy tissue."
   },
   brain: {
     title: "Your brain",
     system: "THE NERVOUS SYSTEM",
     kicker: "MAKING CONNECTIONS",
     symbol: "✳",
-    description: "Your brain helps you think, learn, feel, remember, and coordinate movement. It communicates with the rest of your body through the nervous system.",
-    tip: "Give yourself time to rest, connect with people, and ask for support when you need it.",
-    fact: "Sleep supports your brain and overall well-being."
+    description: "Your brain is a complex organ that regulates everything you do, like your senses, emotions, thoughts, memories, movement and behavior. It even controls body processes you don’t have to think about, like your breathing, body temperature and your heart rate.",
+    fact: "Your brain’s job is to send, receive and process signals sent through your central nervous system. These signals are messages that carry information from your five senses (sight, smell, sound, touch and taste)."
   }
 };
 
@@ -501,7 +498,6 @@ function selectOrgan(name) {
   document.querySelector("#organ-kicker").textContent = info.kicker;
   document.querySelector("#organ-title").textContent = info.title;
   document.querySelector("#organ-description").textContent = info.description;
-  document.querySelector("#organ-tip").textContent = info.tip;
   document.querySelector("#organ-fact").textContent = info.fact;
   organButton.textContent = info.symbol;
   organButton.disabled = false;
